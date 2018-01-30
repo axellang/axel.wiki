@@ -1,1 +1,0 @@
-Welcome to Axel: a pure, extensible, _powerful_ functional programming language!
