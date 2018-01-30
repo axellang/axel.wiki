@@ -29,11 +29,14 @@ One syntactic feature that Axel does borrow from the Lisp family is allowing alt
 
 Haskell represents the unit type and value as `()` (e.g. `main :: IO ()`). However, to remain consistent, Axel treats `()` like an empty s-expression rather than specifically interpreting it to mean unit. Have no fear, though, since Axel adopts PureScript's approach and converts `Unit` (for the type) and `unit` (for the value) into `()` in the transpiled Haskell output ([Discussion](/axellang/axel/issues/11)).
 
-*** TODO Address comment syntax (~;~)
-** Automatic Haskell->Axel Documentation
-*** TODO Talk about automatic Haddock->Axel documentation generator?
-** Operators
-*** TODO Should operators become variadic by default? Maybe that could be a special macro?
+Axel shares Haskell's comment single-line syntax (e.g. `-- This is a single-line comment`)
+
+Identifier names must be valid Haskell identifiers. However, `kebab-case` identifiers might be automatically converted to `camelCase` ([Discussion](/axellang/axel/issues/12)).
+
+Unlike in dynamically-typed Lisps, Axel's operators are non-variadic and have fixed arities (for example, `+` takes two arguments, no more and no less). However, a macro to allow infix syntax is planned ([Discussion](/axellang/axel/issues/13)).
+
+Since Axel inherits Haskell's semantics, functions with no arguments (i.e. normal values) do not actually need to be surrounded with parentheses (nor is it an error for them to be surrounded by multiple). For example, `(((getLine)))` is exactly equivalent to `getLine`, owing to the lack of a distinction between functions and other values in Haskell.
+
 ** Parentheses
 *** TODO Given that there is no distinction between values and function application in Haskell, does that mean that ~(((get-line)))~ is just as valid as ~get-line~?
 ** ~:~ vs ~::~
