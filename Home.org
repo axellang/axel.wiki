@@ -1,1 +1,1 @@
-Welcome to Axel: a purely functional, extensible, /powerful/ functional programming language!
+Welcome to Axel: a purely functional, extensible, and /powerful/ functional programming language!
