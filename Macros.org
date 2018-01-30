@@ -1,9 +1,3 @@
-#+BEGIN_EXPORT html
----
-layout: post
-title: Macros
----
-#+END_EXPORT
 * Motivation
   Metaprogramming can be very useful in reducing or removing boilerplate code. However, some languages have less-than-satisfactory solutions while others have none at all. Template Haskell, for example, has several problems (e.g. it is notoriously unstable between GHC releases, according to the [[http://taylor.fausak.me/2017/11/15/2017-state-of-haskell-survey-results/#question-17][2017 State of Haskell]]), and PureScript does not have a macro-like system in the first place. GHC solves this with extensions, while PureScript sticks with its core syntax sugar (e.g. ~do~ notation). On the other hand, a simpler, more extensible macro system can be achieved by following in Lisp's footsteps and adopting a more homoiconic syntax. This is what Lihsp aims to achieve.
 * Examples
@@ -11,7 +5,7 @@ title: Macros
 ** TODO Add more examples
 ** ~do~-notation
    This is an excellent example of a core syntax feature that need not be baked in to the compiler at all.
-*** TODO Give potential Lihsp implementation
+*** TODO Link to issue
 ** Infix Function Application
    Haskell's common use of infix operators (everything from ~Prelude.(+)~ to ~Control.Lens.(^.)~) can translate to excessive boilerplate when converted to prefix notation. For example:
    #+BEGIN_SRC haskell
