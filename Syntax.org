@@ -1,0 +1,61 @@
+* History
+  The first thing you'll notice about a programming language is its syntax. Sometimes, syntax design is merely an aesthetic decision. In the case of languages like Lisp, however, it can hint at underlying semantics. Lisp programs are generally composed of S-expressions and are recognizable by their heavy use of parentheses (naturally leading to the joke, "LISP: Lots of Irritating, Silly Parentheses"):
+  #+BEGIN_SRC lisp
+(define (foo bar)
+  (+ 1 bar))
+  #+END_SRC
+  While this is often reported to be off-putting to beginners, more experienced Lispers attest that the parentheses become unnoticable over time.
+* Implementation
+** Kebab Case
+   As Lihsp will mainly need to interop with PureScript and Eta, both Haskell derivatives, a transformation is applied to identifiers when inside a Lihsp source file.
+   Many Lisps conventionally use ~kebab-case~ to represent identifiers. Haskell and the like, on the other hand, use ~camelCase~ for normal identifiers and ~PascalCase~ for types and type constructors. When interfacing with such languages, Lihsp will automatically convert identifiers like ~concat-map~ to ~concatMap~. For representing types and type constructors, which begin with capital letters, it's currently unclear what the most ergonomic solution will be. ~NoBuffering~, for example, might just become ~No-buffering~, which would break traditional Lisp convention but remain intuitive for developers coming from a Haskell-based background.
+   Regardless of the exact details, the simple conversion rule will hopefully allow for easy interop between Lihsp and its target environment (as Lihsp files are transpiled to normal source files of its target language.
+*** TODO One problem would be that ~foo-Bar~, ~fooBar~, and ~foo-bar~ will be ambiguous
+** Square Brackets
+   For the syntax to remain consistent, Lihsp's list literals are constructed with a special ~list~ form, like so:
+   #+BEGIN_SRC lisp
+(list) -- []
+(list 1 2 3 4) -- [1, 2, 3, 4]
+   #+END_SRC
+   Given that ~[~ and ~]~ are no longer necessary to represent lists, Lihsp repurposes them (in Scheme tradition) as alternatives to parentheses. For example:
+*** TODO Use correct ~let~ syntax
+    #+BEGIN_SRC lisp
+(let ((a 1)
+      (b 2)
+  (foo a b))
+    #+END_SRC
+    may be rewritten, for clarity, as:
+    #+BEGIN_SRC lisp
+(let ([a 1]
+      [b 2])
+  (foo a b))
+    #+END_SRC
+** Unit
+   Haskell represents the unit value and type as ~()~. The Haskell derivative PureScript, however, represents unit as ~Unit~ (for the type) and ~unit~ (for the actual value). Given that parentheses are a core part of Lihsp's syntax, PureScript's approach is the route Lihsp takes. For example:
+   #+BEGIN_SRC lisp
+() :: IO ()
+   #+END_SRC
+   is represented in Lihsp as:
+   #+BEGIN_SRC lisp
+(:: unit (IO Unit))
+   #+END_SRC
+** Comments
+*** TODO Address comment syntax (~;~)
+** Automatic Haskell->Lihsp Documentation
+*** TODO Talk about automatic Haddock->Lihsp documentation generator?
+** Operators
+*** TODO Should operators become variadic by default? Maybe that could be a special macro?
+** Parentheses
+*** TODO Given that there is no distinction between values and function application in Haskell, does that mean that ~(((get-line)))~ is just as valid as ~get-line~?
+** ~:~ vs ~::~
+*** TODO Talk about list constructor vs type signature syntax
+** Identifier Names
+   Haskell is quite liberal when it comes to identifier naming ([[https://hackage.haskell.org/package/lens-4.15.4/docs/Control-Lens-Operators.html][examples]]). The quote character (src_lisp{'}), for example, is commonly appended to the end of identifiers (e.g. src_haskell{foo'}, pronounced "foo prime"). Unfortunately, ~'~ is used in Lihsp as the quotation operator (e.g. src_lisp{'foo}, which creates the symbol src_lisp{foo}). So, a possible ambiguity arises, such as in:
+   #+BEGIN_SRC lisp
+   (foo'(bar))
+   #+END_SRC
+   This could reasonably be interpreted as src_lisp{(foo' (bar))} or src_lisp{(foo '(bar))}, which vary dramatically in terms of meaning. Common Lisp resolves the ambiguity by favoring the first interpretation (i.e. prioritizing identifier naming), while Racket and Clojure choose instead to favor the second (i.e. by prioritizing quotation).
+   Lihsp's current parser prefers the first interpretation, but that may change in the future.
+** Character Literals
+   Lihsp uses src_lisp{#\<char>} to represent character literals, instead of Haskell's src_haskell{'<char>'}. While Lihsp generally aims to stay closer to Haskell's syntax than those of traditional Lisps, the quote character (src_haskell{'}) is used often enough in Lihsp (i.e. as part of identifier names and as the quotation operator) that it is not repurposed to indicate a character.
+   Several Lisps, such as Common Lisp and Racket, use src_lisp{#\<char>} to represent character literals (e.g. src_c{'x'} in C would become src_lisp{#\x} in Common Lisp). While Clojure reduces the syntax overhead by only requiring the slash (e.g. src_clojure{\x} instead of src_lisp{#\x}), the src_haskell{\} character is already used for the syntax of constructing lambdas.
