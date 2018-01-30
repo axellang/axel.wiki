@@ -1,7 +1,7 @@
 * Motivation
-  Metaprogramming can be very useful in reducing or removing boilerplate code. However, some languages have less-than-satisfactory solutions while others have none at all. Template Haskell, for example, has several problems (e.g. it is notoriously unstable between GHC releases, according to the [[http://taylor.fausak.me/2017/11/15/2017-state-of-haskell-survey-results/#question-17][2017 State of Haskell]]), and PureScript does not have a macro-like system in the first place. GHC solves this with extensions, while PureScript sticks with its core syntax sugar (e.g. ~do~ notation). On the other hand, a simpler, more extensible macro system can be achieved by following in Lisp's footsteps and adopting a more homoiconic syntax. This is what Lihsp aims to achieve.
+  Metaprogramming can be very useful in reducing or removing boilerplate code. However, some languages have less-than-satisfactory solutions while others have none at all. Template Haskell, for example, has several problems (e.g. it is notoriously unstable between GHC releases, according to the [[http://taylor.fausak.me/2017/11/15/2017-state-of-haskell-survey-results/#question-17][2017 State of Haskell]]), and PureScript does not have a macro-like system in the first place. GHC solves this with extensions, while PureScript sticks with its core syntax sugar (e.g. ~do~ notation). On the other hand, a simpler, more extensible macro system can be achieved by following in Lisp's footsteps and adopting a more homoiconic syntax. This is what Axel aims to achieve.
 * Examples
-  The below examples are rough sketches of what the finished product might look like. They will likely change (possibly significantly) as Lihsp develops.
+  The below examples are rough sketches of what the finished product might look like. They will likely change (possibly significantly) as Axel develops.
 ** TODO Add more examples
 ** ~do~-notation
    This is an excellent example of a core syntax feature that need not be baked in to the compiler at all.
@@ -16,7 +16,7 @@
 (+ (+ 1 2) 3)
    #+END_SRC
    The basic implementation might not be difficult, but retaining precedence and associativity could be. That could be ignored in favor of left-to-right order, for example, but that would break a lot of existing code and add a lot of otherwise unnecessary parentheses.
-*** TODO Give potential Lihsp implementation
+*** TODO Give potential Axel implementation
 * Questions
 ** "Quasiquote" vs "Backquote" vs "Syntax Quote"
    *TODO Elaborate*
@@ -29,12 +29,12 @@
 ** Reader Macros
    How important are reader macros? They /would/ grant the ability to implement many more extensions (e.g. those which modify literal syntax). However, this could add significantly more complexity. Clojure does not have user-implementable reader macros, so there's something to be said for deferring them indefinitely.
 ** Helper Scope
-   Should macros be able to automatically access functions which do not depend on them or their consumers? Alternatively, Lihsp could follow Racket's approach, which has a [[http://blog.ezyang.com/2016/07/what-template-haskell-gets-wrong-and-racket-gets-right/][separate form for defining compile-time functions]].
+   Should macros be able to automatically access functions which do not depend on them or their consumers? Alternatively, Axel could follow Racket's approach, which has a [[http://blog.ezyang.com/2016/07/what-template-haskell-gets-wrong-and-racket-gets-right/][separate form for defining compile-time functions]].
    If there is no hard stage restriction, the advantage is a lot of extra flexibility. However, some potential drawbacks come to mind. For example, if functions require functions from external modules, that could complicate macro expansion (depending on the implementation used). Also, macros could unexpectedly break if a macro becomes used, directly or indirectly, by one of the functions it depends on (again, it is unknown how likely this situation would be in practice).
 ** Hygiene
-   Racket and Scheme are made distinct from Clojure and Common Lisp, for example, by their "hygenic" macro system (for example, symbols inside their macros are automatically ~gensym~-ed). They also contain several features which help with the ergonomics of macro-writing, such as ~syntax-rules~. In Lihsp's specific case, this more complicated system will likely be more difficult to implement. So, for the sake of creating a PoC, a non-hygenic CL-esque macro system will probably come first. However, there will definitely be possibility for expansion in the future.
+   Racket and Scheme are made distinct from Clojure and Common Lisp, for example, by their "hygenic" macro system (for example, symbols inside their macros are automatically ~gensym~-ed). They also contain several features which help with the ergonomics of macro-writing, such as ~syntax-rules~. In Axel's specific case, this more complicated system will likely be more difficult to implement. So, for the sake of creating a PoC, a non-hygenic CL-esque macro system will probably come first. However, there will definitely be possibility for expansion in the future.
 *** Whole-File Wrapping
-    Haskell programmers make liberal use of various GHC extensions; however, in derivatives such as PureScript, these are (obviously) not all available. Have no fear, though: Lihsp is here! The ~UnicodeSyntax~ GHC extension could be implemented as a macro which traverses the AST and replaces any Unicode characters with the appropriate substitutions (as it would be a first-class construct in Lihsp, it could even be user-extensible). For another example, ~ApplicativeDo~ would similarly be a user-land extension rather than a built-in extension.
+    Haskell programmers make liberal use of various GHC extensions; however, in derivatives such as PureScript, these are (obviously) not all available. Have no fear, though: Axel is here! The ~UnicodeSyntax~ GHC extension could be implemented as a macro which traverses the AST and replaces any Unicode characters with the appropriate substitutions (as it would be a first-class construct in Axel, it could even be user-extensible). For another example, ~ApplicativeDo~ would similarly be a user-land extension rather than a built-in extension.
     One problem with this approach, however, is that the entire source file would be need to wrapped with the appropriate macro, like so:
     #+BEGIN_SRC lisp
 (unicode-syntax
@@ -59,7 +59,7 @@
 ...
     #+END_SRC
     This would most likely desugar to the explicit, nested example. Racket's ~#lang~ declaration, for example, takes the same approach: ~#lang <some-lang>~ at the top of a file is converted to the appropriate ~(module ...)~ call around the rest of the file's contents.
-    As Lihsp progresses in development and usage, the answer may become clearer. (I'm sure there are plenty of other ways to do this as well, so if you have ideas of your own, /please/ don't hesitate to chime in!)
+    As Axel progresses in development and usage, the answer may become clearer. (I'm sure there are plenty of other ways to do this as well, so if you have ideas of your own, /please/ don't hesitate to chime in!)
 ** ~defmacro~
    ~defmacro~ s contain implicit type signatures, namely ~(-> (List Expression) (List Expression))~.
 *** TODO Should ~defmacro~ be automatically "variadic"?
