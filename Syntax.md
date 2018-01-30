@@ -37,11 +37,6 @@ Unlike in dynamically-typed Lisps, Axel's operators are non-variadic and have fi
 
 Since Axel inherits Haskell's semantics, functions with no arguments (i.e. normal values) do not actually need to be surrounded with parentheses (nor is it an error for them to be surrounded by multiple). For example, `(((getLine)))` is exactly equivalent to `getLine`, owing to the lack of a distinction between functions and other values in Haskell.
 
-** Parentheses
-*** TODO Given that there is no distinction between values and function application in Haskell, does that mean that ~(((get-line)))~ is just as valid as ~get-line~?
-** ~:~ vs ~::~
-*** TODO Talk about list constructor vs type signature syntax
-** Identifier Names
    Haskell is quite liberal when it comes to identifier naming ([[https://hackage.haskell.org/package/lens-4.15.4/docs/Control-Lens-Operators.html][examples]]). The quote character (src_lisp{'}), for example, is commonly appended to the end of identifiers (e.g. src_haskell{foo'}, pronounced "foo prime"). Unfortunately, ~'~ is used in Axel as the quotation operator (e.g. src_lisp{'foo}, which creates the symbol src_lisp{foo}). So, a possible ambiguity arises, such as in:
    #+BEGIN_SRC lisp
    (foo'(bar))
