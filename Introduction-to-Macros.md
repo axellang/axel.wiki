@@ -178,7 +178,8 @@ We want to fill in `TODO` with `\ (<some identifier> (case <some identifier> <ca
 
 ``` lisp
 (defmacro \case
-  ((cases) (return [(SExpression ['\ (SExpression [TODO]) (SExpression ['case TODO TODO])])])))
+  ((cases) (return [(SExpression ['\ (SExpression [TODO])
+                                     (SExpression ['case TODO TODO])])])))
 ```
 
 Now, we need to somehow get an unused identifier that we can use as the variable in our lambda. Luckily, Axel provides the `gensym` helper function, which is designed just for this! Because `gensym` runs in the `IO` monad, our code will too.
