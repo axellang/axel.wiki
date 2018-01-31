@@ -188,7 +188,8 @@ Now, we need to somehow get an unused identifier that we can use as the variable
   ((cases)
    (do
      identifier <- gensym
-     (return [(SExpression ['\ (SExpression [identifier]) (SExpression ['case identifier TODO])])]
+     (return [(SExpression ['\ (SExpression [identifier])
+                               (SExpression ['case identifier TODO])])]
 ```
 
 ** TODO Add more examples
