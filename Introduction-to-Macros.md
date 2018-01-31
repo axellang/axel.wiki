@@ -100,7 +100,9 @@ Also, we'll wrap the whole thing in a list, because (again) we're looking to ret
       ((Symbol _) expression))])))
 ```
 
-Now, if we actually call `backwards` in our code, the macro call will be "expanded" during compilation. For example, if our program looks like this:
+Now, if we actually call `backwards` in our code, the macro call will be "expanded" during compilation. Also, if you remember from when `backwards` was a function, we had to explicitly quote our input for it not to be evaluated. However, when passing a form to a macro, it will be automatically quoted. This helps macros remain unobtrusive and makes them feel more like first-class syntactic constructs.
+
+To see how our macro will actually be evaluated, let's walk through it step-by-step. If the program we provide to Axel looks like this:
 
 ``` lisp
 (= main (IO Unit)
@@ -123,6 +125,40 @@ And, when the program is executed at the end of this process, the output will be
 Congratulations, you've created your very first macro!
 
 ## Quasiquoting
+
+Now, let's try to create a more complicated macro and implement GHC's `LambdaCase` extension from scratch.
+
+For some context, take the following Haskell code:
+
+``` hs
+\x -> case x of
+        True -> 1
+        False -> 2
+```
+
+Notice that `x` is immediately passed to the `case` expression and never used again. This happens commonly enough that the `LambdaCase` extension was designed to help remove the duplication. It allows us to write the above lambda more concisely, like so:
+
+``` hs
+\case
+  True -> 1
+  False -> 2
+```
+
+So, it's a pretty simple (yet useful) syntactic transformation. If we want Axel to have the same feature, it could look like the following:
+
+``` lisp
+-- Before
+(\ (x) (case x
+         ((True) 1)
+         ((False) 2)
+
+-- After
+(\case
+  ((True) 1)
+  ((False) 2)
+```
+
+The rule to implement this feature is pretty simple: If you see `(\case <case 1, case 2, ...>)`, replace that with `(\ (<identifier>) (case <identifier> <case 1, case 2, ...>)`, where `<identifier>` is some as-of-yet unused identifier.
 
 ** TODO Add more examples
 ** ~do~-notation
