@@ -4,15 +4,125 @@ However, by following in Lisp's footsteps and adopting a homoiconic syntax (yay,
 
 For an example of the power that macros provide us with, let's try to implement the `LambdaCase` GHC language extension as a macro ourselves.
 
+## Quoting
+
 First, for a brief introduction to Axel's metaprogramming abilities. Let's use the following Axel expression as our example:
 
 ``` lisp
 (+ 1 2)
 ```
 
-This applies the `+` function to two arguments, `1` and `2`. Internally, Axel represents this not as a function application _per se_, but rather as an s-expression (the Lisp name for a parenthesized list) containing the symbols `+`, `1`, and `2`.
+This applies the `+` function to two arguments, `1` and `2`. Internally, Axel represents this not as a function application _per se_, but rather as an s-expression (the Lisp name for a parenthesized list) containing the symbols `+`, `1`, and `2`. The cool part about this, which Axel inherits from Lisp, is that by passing the expression to the `quote` "special form," we can get that internal representation and manipulate it. For example:
 
-For an example of the power that macros provide us with, let's try to implement `do`-notation as a macro ourselves rather than relying on Haskell's built-in syntactic sugar.
+``` lisp
+(quote (+ 1 2)) --=> (SExpression [(Symbol "+") (LiteralInt 1) (LiteralInt 2)])
+```
+
+You can quote any expression you'd like:
+
+``` lisp
+(quote 1) -- => (LiteralInt 1)
+(quote "test") --=> (LiteralString "test")
+```
+
+You can even quote another application of `quote`:
+
+``` lisp
+(quote (quote 1)) -- (SExpression [(Symbol "quote") (LiteralInt 1)])
+```
+
+Once we have the quoted form of an expression, we can manipulate it like any other data structure, like so:
+
+``` lisp
+(case (quote (+ 1 2)))
+  ((SExpression sexp) (SExpression (reverse sexp))))
+--=> (SExpression [(LiteralInt 2) (LiteralInt 1) (Symbol "+")])
+```
+
+## Macros
+
+Let's define a function, `backwards`, to reverse whatever Axel expression we pass in.
+
+``` lisp
+(= backwards (-> Expression Expression) -- It will take an Axel expression and return an Axel expression
+  ((expression)
+```
+
+Now, an Axel `Expression` can be one of several cases: `LiteralChar Char`, `LiteralInt Int`, `LiteralString String`, `SExpression [Expression]`, or `Symbol String`. The only thing we can reverse is an `SExpression`, so let's return the input unchanged for all other cases.
+
+``` lisp
+   (case expression
+     ((LiteralChar _) expression)
+     ((LiteralInt _) expression)
+     ((LiteralString _) expression)
+     ((Symbol _) expression)
+```
+
+For the case that we're passed an `SExpression`, however, let's extract the list of `Expression`s inside it and reverse it. We'll have to wrap the new list in an `SExpression`, since our function expects an `Expression` to be returned.
+
+``` lisp
+     ((SExpression expressions) (SExpression (reverse expressions))))))
+```
+
+Now, we can run our `backwards` function like so:
+
+``` lisp
+-- We have to quote `(2 1 +)` because otherwise it would be evaluated (which is not what we want).
+-- Rather, we want the internal representation of `(+ 2 1)` to be passed to `backwards` (which requires a value of type `Expression`).
+(backwards '(+ 2 1)) --=> (SExpression [(Symbol "+") (LiteralInt 1) (LiteralInt 2)])
+```
+
+When we evaluate `backwards`, we get back a new `Expression`. So, we now have the data representing our new code, but how can we actually _execute_ it to get `3`?
+
+Macros to the rescue! Currently, `backwards` is just a plain old Axel function. But, Axel provides an alternative to normal function definition (`=`) called `defmacro`, and it lets us define a function that will actually be run at compile-time. Macros take a list of `Expression`s and return a list of `Expression`s. Macro calls in an Axel program are replaced by the results they return.
+
+To see this in action, let's turn `backwards` into a macro. `defmacro` doesn't require a type signature to be passed, since it automatically uses the type `[Expression] -> IO [Expression]`. You'll notice that `backwards` is a partial function, since it wouldn't be able to handle being passed more than one argument. However, this isn't the worry it would usually be if this were a normal function, since errors will be thrown at compile-time and fixed before the program is actually run.
+
+``` lisp
+(defmacro backwards
+  ((list expression) 
+```
+
+Because `backwards` will not have any side-effects, we will `return` whatever our result will be (since we need to return a value of type `IO [Expression]` rather than just `[Expression]`).
+
+``` lisp
+   (return
+```
+
+Also, we'll wrap the whole thing in a list, because (again) we're looking to return a list of `Expression`s rather than just a single `Expression`. From here, our definition is the same as before:
+
+``` lisp
+    [(case expression
+      ((LiteralChar _) expression)
+      ((LiteralInt _) expression)
+      ((LiteralString _) expression)
+      ((SExpression expressions) (SExpression (reverse expressions)))
+      ((Symbol _) expression))])))
+```
+
+Now, if we actually call `backwards` in our code, the macro call will be "expanded" during compilation. For example, if our program looks like this:
+
+``` lisp
+(= main (IO Unit)
+  (() (backwards ("Hello, world!" putStrLn))))
+```
+
+`backwards` will be executed as the program compiles, after which the program will look like this:
+
+``` lisp
+(= main (IO Unit)
+  (() (putStrLn "Hello, world!")))
+```
+
+And, when the program is executed at the end of this process, the output will be, as expected:
+
+``` lisp
+"Hello, world!"
+``` lisp
+
+Congratulations, you've created your very first macro!
+
+## Quasiquoting
 
 ** TODO Add more examples
 ** ~do~-notation
