@@ -126,7 +126,7 @@ Congratulations, you've created your very first macro!
 
 ## Quasiquoting
 
-Now, let's try to create a more complicated macro and implement GHC's `LambdaCase` extension from scratch.
+Now, let's try to create a more complicated macro and implement GHC's `LambdaCase` extension from scratch. We're going to write our macro using what we know now, and then we'll take a look at "quasiquoting" and see how it helps us make our macros more concise. Finally, we'll see it in action by using it to clean up our example.
 
 For some context, take the following Haskell code:
 
@@ -159,6 +159,37 @@ So, it's a pretty simple (yet useful) syntactic transformation. If we want Axel 
 ```
 
 The rule to implement this feature is pretty simple: If you see `(\case <case 1, case 2, ...>)`, replace that with `(\ (<identifier>) (case <identifier> <case 1, case 2, ...>)`, where `<identifier>` is some as-of-yet unused identifier.
+
+Let's start our macro definition like usual:
+
+``` lisp
+(defmacro \case
+  ((cases) undefined))
+```
+
+Now, we'll fill in the basic details, based on the discussion above. Since we want to return a list, we'll use `return` to lift our result into `IO` and then wrap our result with the `SExpression` constructor.
+
+``` lisp
+(defmacro \case
+  ((cases) (return [(SExpression TODO)])))
+```
+
+We want to fill in `TODO` with `\ (<some identifier> (case <some identifier> <cases>)`. Since we want to use `\` and `case` as symbols (instead of using them to refer to what they mean at runtime), we'll quote them with the `'` operator.
+
+``` lisp
+(defmacro \case
+  ((cases) (return [(SExpression ['\ (SExpression [TODO]) (SExpression ['case TODO TODO])])])))
+```
+
+Now, we need to somehow get an unused identifier that we can use as the variable in our lambda. Luckily, Axel provides the `gensym` helper function, which is designed just for this! Because `gensym` runs in the `IO` monad, our code will too.
+
+``` lisp
+(defmacro \case
+  ((cases)
+   (do
+     identifier <- gensym
+     (return [(SExpression ['\ (SExpression [identifier]) (SExpression ['case identifier TODO])])]
+```
 
 ** TODO Add more examples
 ** ~do~-notation
