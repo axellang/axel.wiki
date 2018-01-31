@@ -1,7 +1,19 @@
-* Motivation
-  Metaprogramming can be very useful in reducing or removing boilerplate code. However, some languages have less-than-satisfactory solutions while others have none at all. Template Haskell, for example, has several problems (e.g. it is notoriously unstable between GHC releases, according to the [[http://taylor.fausak.me/2017/11/15/2017-state-of-haskell-survey-results/#question-17][2017 State of Haskell]]), and PureScript does not have a macro-like system in the first place. GHC solves this with extensions, while PureScript sticks with its core syntax sugar (e.g. ~do~ notation). On the other hand, a simpler, more extensible macro system can be achieved by following in Lisp's footsteps and adopting a more homoiconic syntax. This is what Axel aims to achieve.
-* Examples
-  The below examples are rough sketches of what the finished product might look like. They will likely change (possibly significantly) as Axel develops.
+Metaprogramming can be very useful in reducing or removing boilerplate code. However, some languages have less-than-satisfactory solutions while others have none at all. Template Haskell, for example, has several major problems (e.g. it is notoriously unstable between GHC releases, according to the [[http://taylor.fausak.me/2017/11/15/2017-state-of-haskell-survey-results/#question-17][2017 State of Haskell]]), and PureScript doesn't have a macro-like system in the first place.
+
+However, by following in Lisp's footsteps and adopting a homoiconic syntax (yay, parentheses!), Axel is equipped with a simple yet powerful metaprogramming system. Unlike in most languages, Axel source code is effectively a textual representation of the corresponding abstract syntax tree (AST) that the transpiler uses to represent the program internally. Macros, then, are just functions that take lists of Axel expressions and return lists of other Axel expressions. The Axel transpiler runs these macros at compile-time, allowing for code that creates code.
+
+For an example of the power that macros provide us with, let's try to implement the `LambdaCase` GHC language extension as a macro ourselves.
+
+First, for a brief introduction to Axel's metaprogramming abilities. Let's use the following Axel expression as our example:
+
+``` lisp
+(+ 1 2)
+```
+
+This applies the `+` function to two arguments, `1` and `2`. Internally, Axel represents this not as a function application _per se_, but rather as an s-expression (the Lisp name for a parenthesized list) containing the symbols `+`, `1`, and `2`.
+
+For an example of the power that macros provide us with, let's try to implement `do`-notation as a macro ourselves rather than relying on Haskell's built-in syntactic sugar.
+
 ** TODO Add more examples
 ** ~do~-notation
    This is an excellent example of a core syntax feature that need not be baked in to the compiler at all.
