@@ -118,7 +118,7 @@ And, when the program is executed at the end of this process, the output will be
 
 ``` lisp
 "Hello, world!"
-``` lisp
+```
 
 Congratulations, you've created your very first macro!
 
