@@ -260,7 +260,7 @@ And here's a version which uses `quasiquote`, `unquote`, and `unquote-splicing`:
                       ,@cases)))))
 ```
 
-Notice how the second representation closely mirrors the final output (much more so than our first try does). Also, try to figure out how we derived the second representation from the first one. While it might be difficult at first, getting a hang of quoting and quasiquoting just takes practice.
+Notice how the second representation closely mirrors the final output (much more so than our first try does). Also, try to figure out how we derived the second representation from the first one. While it might be difficult at first, getting the hang of quoting and quasiquoting just takes practice.
 
 **TODO Finish tutorial**
 
