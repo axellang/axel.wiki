@@ -80,7 +80,7 @@ To see this in action, let's turn `backwards` into a macro. `defmacro` doesn't r
 
 ``` lisp
 (defmacro backwards
-  ((list expression) 
+  ([expression]
 ```
 
 Because `backwards` will not have any side-effects, we will `return` whatever our result will be (since we need to return a value of type `IO [Expression]` rather than just `[Expression]`).
