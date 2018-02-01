@@ -36,7 +36,7 @@ You can even quote another application of `quote`:
 Once we have the quoted form of an expression, we can manipulate it like any other data structure, like so:
 
 ``` lisp
-(case (quote (+ 1 2)))
+(case (quote (+ 1 2))
   ((SExpression sexp) (SExpression (reverse sexp))))
 -- => (SExpression [(LiteralInt 2) (LiteralInt 1) (Symbol "+")])
 ```
@@ -150,15 +150,15 @@ So, it's a pretty simple (yet useful) syntactic transformation. If we want Axel 
 -- Before
 (\ (x) (case x
          ((True) 1)
-         ((False) 2)
+         ((False) 2)))
 
 -- After
 (\case
   ((True) 1)
-  ((False) 2)
+  ((False) 2))
 ```
 
-The rule to implement this feature is pretty simple: If you see `(\case <case 1, case 2, ...>)`, replace that with `(\ (<identifier>) (case <identifier> <case 1, case 2, ...>)`, where `<identifier>` is some as-of-yet unused identifier.
+The rule to implement this feature is pretty simple: If you see `(\case <case 1, case 2, ...>)`, replace that with `(\ (<identifier>) (case <identifier> <case 1, case 2, ...>))`, where `<identifier>` is some as-of-yet unused identifier.
 
 Let's start our macro definition like usual:
 
@@ -226,7 +226,7 @@ However, `quasiquote` has some sidekicks that give it superpowers. If you wrap `
 (quasiquote (1 (unquote (LiteralInt 2)) 3)) -- => (SExpression [(LiteralInt 1) (LiteralInt 2) (LiteralInt 3)])
 ```
 
-There's also `unquote-splicing`, which not only undoes quasiquotation but also "splices" the result directly into its enclosing s-expression. For example:
+There's also `unquoteSplicing`, which not only undoes quasiquotation but also "splices" the result directly into its enclosing s-expression. For example:
 
 ``` lisp
 (quasiquote (1 (unquote (SExpression [(LiteralInt 2) (LiteralInt 3)])))) -- => (SExpression [(LiteralInt 1) (SExpression [(LiteralInt 2) (LiteralInt 3)])])
@@ -235,7 +235,7 @@ There's also `unquote-splicing`, which not only undoes quasiquotation but also "
 
 In effect, `quasiquote` acts as a sort of templating system for creating Axel expressions, where you selectively choose what parts should be evaluated at compile time.
 
-One last note: quasiquoting, like quoting, is common enough that it gets special syntax. While `quote` becomes `'`, `quasiquote` becomes `\`` (e.g. `(quasiquote (1 2 3))` is usually written `\`(1 2 3)`). `unquote` can be written with a comma (e.g. `(unquote 1)` is usually written `,1`), and `unquote-splicing` can be written with a comma and then an at-sign (e.g. `(unquote-splicing (1 2 3))` is usually written `,@(1 2 3)`).
+One last note: quasiquoting, like quoting, is common enough that it gets special syntax. While `quote` becomes `'`, `quasiquote` becomes `\`` (e.g. `(quasiquote (1 2 3))` is usually written `\`(1 2 3)`). `unquote` can be written with a comma (e.g. `(unquote 1)` is usually written `,1`), and `unquoteSplicing` can be written with a comma and then an at-sign (e.g. `(unquoteSplicing (1 2 3))` is usually written `,@(1 2 3)`).
 
 Now, we have all the building blocks we need to clean up our macro definition from earlier. Here's the original definition, for reference:
 
@@ -248,7 +248,7 @@ Now, we have all the building blocks we need to clean up our macro definition fr
                               (SExpression (: 'case (: identifier cases)))])]))))
 ```
 
-And here's a version which uses `quasiquote`, `unquote`, and `unquote-splicing`:
+And here's a version which uses `quasiquote`, `unquote`, and `unquoteSplicing`:
 
 ``` lisp
 (defmacro \case
@@ -257,7 +257,7 @@ And here's a version which uses `quasiquote`, `unquote`, and `unquote-splicing`:
     <- identifier gensym
     (return `(\ (,identifier)
                 (case ,identifier
-                      ,@cases)))))
+                      ,@cases))))))
 ```
 
 Notice how the second representation closely mirrors the final output (much more so than our first try does). Also, try to figure out how we derived the second representation from the first one. While it might be difficult at first, getting the hang of quoting and quasiquoting just takes practice.
