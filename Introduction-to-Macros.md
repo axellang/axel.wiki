@@ -46,7 +46,7 @@ Once we have the quoted form of an expression, we can manipulate it like any oth
 Let's define a function, `backwards`, to reverse whatever Axel expression we pass in.
 
 ``` lisp
-(= backwards (-> Expression Expression) -- It will take an Axel expression and return an Axel expression
+(= backwards (-> Expression Expression) -- It will take an Axel expression & return an Axel expression
   ((expression)
 ```
 
