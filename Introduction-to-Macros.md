@@ -2,6 +2,8 @@ Metaprogramming can be very useful in reducing or removing boilerplate code. How
 
 However, by following in Lisp's footsteps and adopting a homoiconic syntax (yay, parentheses!), Axel is equipped with a simple yet powerful metaprogramming system. Unlike in most languages, Axel source code is effectively a textual representation of the corresponding abstract syntax tree (AST) that the transpiler uses to represent the program internally. Macros, then, are just functions that take lists of Axel expressions and return lists of other Axel expressions. The Axel transpiler runs these macros at compile-time, allowing for code that creates code.
 
+_NOTE In this tutorial, `-- =>` just means "evaluates to."`
+
 For an example of the power that macros provide us with, let's try to implement the `LambdaCase` GHC language extension as a macro ourselves.
 
 ## Quoting
@@ -15,14 +17,14 @@ First, for a brief introduction to Axel's metaprogramming abilities. Let's use t
 This applies the `+` function to two arguments, `1` and `2`. Internally, Axel represents this not as a function application _per se_, but rather as an s-expression (the Lisp name for a parenthesized list) containing the symbols `+`, `1`, and `2`. The cool part about this, which Axel inherits from Lisp, is that by passing the expression to the `quote` "special form," we can get that internal representation and manipulate it. For example:
 
 ``` lisp
-(quote (+ 1 2)) --=> (SExpression [(Symbol "+") (LiteralInt 1) (LiteralInt 2)])
+(quote (+ 1 2)) -- => (SExpression [(Symbol "+") (LiteralInt 1) (LiteralInt 2)])
 ```
 
 You can quote any expression you'd like:
 
 ``` lisp
 (quote 1) -- => (LiteralInt 1)
-(quote "test") --=> (LiteralString "test")
+(quote "test") -- => (LiteralString "test")
 ```
 
 You can even quote another application of `quote`:
@@ -36,7 +38,7 @@ Once we have the quoted form of an expression, we can manipulate it like any oth
 ``` lisp
 (case (quote (+ 1 2)))
   ((SExpression sexp) (SExpression (reverse sexp))))
---=> (SExpression [(LiteralInt 2) (LiteralInt 1) (Symbol "+")])
+-- => (SExpression [(LiteralInt 2) (LiteralInt 1) (Symbol "+")])
 ```
 
 ## Macros
@@ -69,7 +71,7 @@ Now, we can run our `backwards` function like so:
 ``` lisp
 -- We have to quote `(2 1 +)` because otherwise it would be evaluated (which is not what we want).
 -- Rather, we want the internal representation of `(+ 2 1)` to be passed to `backwards` (which requires a value of type `Expression`).
-(backwards '(+ 2 1)) --=> (SExpression [(Symbol "+") (LiteralInt 1) (LiteralInt 2)])
+(backwards '(+ 2 1)) -- => (SExpression [(Symbol "+") (LiteralInt 1) (LiteralInt 2)])
 ```
 
 When we evaluate `backwards`, we get back a new `Expression`. So, we now have the data representing our new code, but how can we actually _execute_ it to get `3`?
@@ -212,25 +214,25 @@ To be honest, that was a bit tedious to write, and it's not the easiest to under
 Meet `quasiquote`, `quote`'s big sibling. It behaves just like `quote` on normal expressions:
 
 ``` lisp
-(quasiquote 1) --=> (LiteralInt 1)
-(quasiquote (1 2 3)) --=> (SExpression [(LiteralInt 1) (LiteralInt 2) (LiteralInt 3)])
+(quasiquote 1) -- => (LiteralInt 1)
+(quasiquote (1 2 3)) -- => (SExpression [(LiteralInt 1) (LiteralInt 2) (LiteralInt 3)])
 ```
 
 However, `quasiquote` has some sidekicks that give it superpowers. If you wrap `quasiquote`'s argument with `unquote`, it will undo the quasiquotation for just that section. For example:
 
 ``` lisp
-(quasiquote 1) --=> (LiteralInt 1)
-(quasiquote (unquote 1)) --=> 1
+(quasiquote 1) -- => (LiteralInt 1)
+(quasiquote (unquote 1)) -- => 1
 
-(quasiquote (1 (LiteralInt 2) 3)) --=> (SExpression [(LiteralInt 1) (SExpression [(Symbol "LiteralInt") (LiteralInt 2)]) (LiteralInt 3)])
-(quasiquote (1 (unquote (LiteralInt 2)) 3)) --=> (SExpression [(LiteralInt 1) (LiteralInt 2) (LiteralInt 3)])
+(quasiquote (1 (LiteralInt 2) 3)) -- => (SExpression [(LiteralInt 1) (SExpression [(Symbol "LiteralInt") (LiteralInt 2)]) (LiteralInt 3)])
+(quasiquote (1 (unquote (LiteralInt 2)) 3)) -- => (SExpression [(LiteralInt 1) (LiteralInt 2) (LiteralInt 3)])
 ```
 
 There's also `unquote-splicing`, which not only undoes quasiquotation but also "splices" the result directly into its enclosing s-expression. For example:
 
 ``` lisp
-(quasiquote (1 (unquote (SExpression [(LiteralInt 2) (LiteralInt 3)])))) --=> (SExpression [(LiteralInt 1) (SExpression [(LiteralInt 2) (LiteralInt 3)])])
-(quasiquote (1 (unquote-splicing (SExpression [(LiteralInt 2) (LiteralInt 3)]))) --=> (SExpression [(LiteralInt 1) (LiteralInt 2) (LiteralInt 3)])
+(quasiquote (1 (unquote (SExpression [(LiteralInt 2) (LiteralInt 3)])))) -- => (SExpression [(LiteralInt 1) (SExpression [(LiteralInt 2) (LiteralInt 3)])])
+(quasiquote (1 (unquote-splicing (SExpression [(LiteralInt 2) (LiteralInt 3)]))) -- => (SExpression [(LiteralInt 1) (LiteralInt 2) (LiteralInt 3)])
 ```
 
 In effect, `quasiquote` acts as a sort of templating system for creating Axel expressions, where you selectively choose what parts should be evaluated at compile time.
