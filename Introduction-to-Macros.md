@@ -2,7 +2,7 @@ Metaprogramming can be very useful in reducing or removing boilerplate code. How
 
 However, by following in Lisp's footsteps and adopting a homoiconic syntax (yay, parentheses!), Axel is equipped with a simple yet powerful metaprogramming system. Unlike in most languages, Axel source code is effectively a textual representation of the corresponding abstract syntax tree (AST) that the transpiler uses to represent the program internally. Macros, then, are just functions that take lists of Axel expressions and return lists of other Axel expressions. The Axel transpiler runs these macros at compile-time, allowing for code that creates code.
 
-_NOTE In this tutorial, `-- =>` just means "evaluates to."`
+_NOTE In this tutorial, `-- =>` just means "evaluates to."_
 
 For an example of the power that macros provide us with, let's try to implement the `LambdaCase` GHC language extension as a macro ourselves.
 
