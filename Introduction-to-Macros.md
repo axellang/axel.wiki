@@ -66,11 +66,9 @@ For the case that we're passed an `SExpression`, however, let's extract the list
      ((SExpression expressions) (SExpression (reverse expressions))))))
 ```
 
-Now, we can run our `backwards` function like so:
+Now, we can run our `backwards` function. We have to quote `(2 1 +)`, because otherwise it would be evaluated (which is not what we want). Rather, we want the internal representation of `(+ 2 1)` to be passed to `backwards` (which requires a value of type `Expression`).
 
 ``` lisp
--- We have to quote `(2 1 +)` because otherwise it would be evaluated (which is not what we want).
--- Rather, we want the internal representation of `(+ 2 1)` to be passed to `backwards` (which requires a value of type `Expression`).
 (backwards '(+ 2 1)) -- => (SExpression [(Symbol "+") (LiteralInt 1) (LiteralInt 2)])
 ```
 
