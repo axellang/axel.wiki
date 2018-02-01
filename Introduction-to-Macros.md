@@ -262,6 +262,9 @@ And here's a version which uses `quasiquote`, `unquote`, and `unquote-splicing`:
 
 Notice how the second representation closely mirrors the final output (much more so than our first try does). Also, try to figure out how we derived the second representation from the first one. While it might be difficult at first, getting a hang of quoting and quasiquoting just takes practice.
 
+**TODO Finish tutorial**
+
+<!--
 ** TODO Add more examples
 ** ~do~-notation
    This is an excellent example of a core syntax feature that need not be baked in to the compiler at all.
@@ -326,3 +329,4 @@ Notice how the second representation closely mirrors the final output (much more
 *** TODO Should ~defmacro~'s definition be anaphoric (e.g. have a predefined ~exprs~ argument)? Maybe that's the automatic argument name if none is provided, but that would remove the ability to define point-free macros.
 ** Unique Identifier Names
    *TODO Should macros run inside ~IO~ so that they can generate random identifiers (via a ~gensym~ helper function)?*
+-->
