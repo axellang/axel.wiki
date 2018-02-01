@@ -182,16 +182,85 @@ We want to fill in `TODO` with `\ (<some identifier> (case <some identifier> <ca
                                      (SExpression ['case TODO TODO])])])))
 ```
 
-Now, we need to somehow get an unused identifier that we can use as the variable in our lambda. Luckily, Axel provides the `gensym` helper function, which is designed just for this! Because `gensym` runs in the `IO` monad, our code will too.
+Now, we need to somehow get an unused identifier that we can use as the variable in our lambda. Luckily, Axel provides the `gensym` helper function, which is designed just for this! Because `gensym` runs in the `IO` monad (`gensym` is of type `IO Expression` because the `Symbol` it creates must be unique), our code will as well.
 
 ``` lisp
 (defmacro \case
   ((cases)
    (do
-     identifier <- gensym
+     <- identifier gensym
      (return [(SExpression ['\ (SExpression [identifier])
-                               (SExpression ['case identifier TODO])])]
+                               (SExpression ['case identifier TODO])])]))))
 ```
+
+And now, for the final `TODO`: the cases themselves. 
+The `cases` parameter of our macro is a list of `Expression`s that we want to splice directly into our output (that is, we're looking for `(case <identifier> <case 1> <case 2> <...>)` rather than `(case <identifier> (<case 1> <case 2> <...>))`). So, we can finish our macro's definition like so:
+
+``` lisp
+(defmacro \case
+  ((cases)
+   (do
+    <- identifier gensym
+    (return [(SExpression ['\ (SExpression [identifier])
+                              (SExpression (: 'case (: identifier cases)))])]))))
+```
+
+And, there we have it!
+
+To be honest, that was a bit tedious to write, and it's not the easiest to understand. Manually constructing our `SExpression`s adds a lot of extra noise to our macro definition. Fortunately, though, there's a better way!
+
+Meet `quasiquote`, `quote`'s big sibling. It behaves just like `quote` on normal expressions:
+
+``` lisp
+(quasiquote 1) --=> (LiteralInt 1)
+(quasiquote (1 2 3)) --=> (SExpression [(LiteralInt 1) (LiteralInt 2) (LiteralInt 3)])
+```
+
+However, `quasiquote` has some sidekicks that give it superpowers. If you wrap `quasiquote`'s argument with `unquote`, it will undo the quasiquotation for just that section. For example:
+
+``` lisp
+(quasiquote 1) --=> (LiteralInt 1)
+(quasiquote (unquote 1)) --=> 1
+
+(quasiquote (1 (LiteralInt 2) 3)) --=> (SExpression [(LiteralInt 1) (SExpression [(Symbol "LiteralInt") (LiteralInt 2)]) (LiteralInt 3)])
+(quasiquote (1 (unquote (LiteralInt 2)) 3)) --=> (SExpression [(LiteralInt 1) (LiteralInt 2) (LiteralInt 3)])
+```
+
+There's also `unquote-splicing`, which not only undoes quasiquotation but also "splices" the result directly into its enclosing s-expression. For example:
+
+``` lisp
+(quasiquote (1 (unquote (SExpression [(LiteralInt 2) (LiteralInt 3)])))) --=> (SExpression [(LiteralInt 1) (SExpression [(LiteralInt 2) (LiteralInt 3)])])
+(quasiquote (1 (unquote-splicing (SExpression [(LiteralInt 2) (LiteralInt 3)]))) --=> (SExpression [(LiteralInt 1) (LiteralInt 2) (LiteralInt 3)])
+```
+
+In effect, `quasiquote` acts as a sort of templating system for creating Axel expressions, where you selectively choose what parts should be evaluated at compile time.
+
+One last note: quasiquoting, like quoting, is common enough that it gets special syntax. While `quote` becomes `'`, `quasiquote` becomes `\`` (e.g. `(quasiquote (1 2 3))` is usually written `\`(1 2 3)`). `unquote` can be written with a comma (e.g. `(unquote 1)` is usually written `,1`), and `unquote-splicing` can be written with a comma and then an at-sign (e.g. `(unquote-splicing (1 2 3))` is usually written `,@(1 2 3)`).
+
+Now, we have all the building blocks we need to clean up our macro definition from earlier. Here's the original definition, for reference:
+
+``` lisp
+(defmacro \case
+  ((cases)
+   (do
+    <- identifier gensym
+    (return [(SExpression ['\ (SExpression [identifier])
+                              (SExpression (: 'case (: identifier cases)))])]))))
+```
+
+And here's a version which uses `quasiquote`, `unquote`, and `unquote-splicing`:
+
+``` lisp
+(defmacro \case
+  ((cases)
+   (do
+    <- identifier gensym
+    (return `(\ (,identifier)
+                (case ,identifier
+                      ,@cases)))))
+```
+
+Notice how the second representation closely mirrors the final output (much more so than our first try does). Also, try to figure out how we derived the second representation from the first one. While it might be difficult at first, getting a hang of quoting and quasiquoting just takes practice.
 
 ** TODO Add more examples
 ** ~do~-notation
