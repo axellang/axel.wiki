@@ -10,7 +10,13 @@ However, have no fear: While the parentheses might seem strange at first, experi
 While Axel may look like Lisp on first glance, it also aims to remain close to Haskell where possible. For example, list literals are constructed with square brackets, like so:
 
 ``` lisp
-(reverse [1 2 3 4]) ;; In Haskell: reverse [1, 2, 3, 4]
+(reverse [1 2 3 4]) -- In Haskell: reverse [1, 2, 3, 4]
+```
+
+When defining macros, it may be helpful to note that list literals defined with `[` and `]` desugar to the `list` special form, like so:
+
+``` lisp
+[1 2 3 4] -- => (list 1 2 3 4)
 ```
 
 One syntactic feature that Axel does borrow from the Lisp family is allowing alternatives to parentheses. Scheme and Racket, for example, treat `[` and `]` exactly the same as `(` and `)`, respectively. Because we've just learned that `[]` are reserved characters in Axel, `{` and `}` are used instead ([Discussion](/axellang/axel/issues/10)). This helps with readability and draws attention to certain forms, such as bindings in `let` expressions:
