@@ -58,4 +58,8 @@ Lambda literals are constructed like so ([Discussion](/axellang/axel/issues/14))
 (\ (arg1 arg2 ...) body) -- In Haskell: \arg1 arg2 ... -> body
 ```
 
-While Axel generally aims to stay closer to Haskell's syntax than those of traditional Lisps, the quote character `'` is used often enough in Axel (i.e. as part of identifier names and as the quotation operator) that it is not repurposed to indicate a character. Several Lisps, such as Common Lisp and Racket, use `#\<char>` to represent character literals (e.g. `'x'` in C would become `#\x` in Common Lisp). While Clojure reduces the syntax overhead by only requiring the slash (e.g. `\x` instead of `#\x`), the `\` character is already used to construct lambdas. As such, Axel chooses to use the `#\<char>` syntax to represent character literals ([Discussion](/axellang/axel/issues/15)).
+While Axel generally aims to stay closer to Haskell's syntax than those of traditional Lisps, the quote character `'` is used often enough in Axel (i.e. as part of identifier names and as the quotation operator) that it is not repurposed to indicate a character. Several Lisps, such as Common Lisp and Racket, use `#\<char>` to represent character literals (e.g. `'x'` in C would become `#\x` in Common Lisp). While Clojure reduces the syntax overhead by only requiring the slash (e.g. `\x` instead of `#\x`), the `\` character is already used to construct lambdas. As such, Axel chooses to use the `#\<char>` syntax to represent character literals ([Discussion](/axellang/axel/issues/15)). For example:
+
+``` lisp
+#\a -- In Haskell: 'a'
+```
