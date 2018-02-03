@@ -52,6 +52,10 @@ Haskell is quite liberal when it comes to identifier naming ([examples](https://
 This could reasonably be interpreted as `foo' (bar)` or `foo '(bar)`, which vary dramatically in terms of meaning. Common Lisp resolves the ambiguity by favoring the first interpretation (i.e. prioritizing identifier naming), while Racket and Clojure choose instead to favor the second (i.e. by prioritizing quotation).
 Axel's current parser prefers the first interpretation, but that may change in the future.
 
-Lambda literals are constructed like so: `(\ (args) body)` (in Haskell: \args -> body`) ([Discussion](/axellang/axel/issues/14)).
+Lambda literals are constructed like so ([Discussion](/axellang/axel/issues/14)):
+
+``` lisp
+(\ (arg1 arg2 ...) body) -- In Haskell: \arg1 arg2 ... -> body
+```
 
 While Axel generally aims to stay closer to Haskell's syntax than those of traditional Lisps, the quote character `'` is used often enough in Axel (i.e. as part of identifier names and as the quotation operator) that it is not repurposed to indicate a character. Several Lisps, such as Common Lisp and Racket, use `#\<char>` to represent character literals (e.g. `'x'` in C would become `#\x` in Common Lisp). While Clojure reduces the syntax overhead by only requiring the slash (e.g. `\x` instead of `#\x`), the `\` character is already used to construct lambdas. As such, Axel chooses to use the `#\<char>` syntax to represent character literals ([Discussion](/axellang/axel/issues/15)).
