@@ -30,7 +30,7 @@ You can quote any expression you'd like:
 You can even quote another application of `quote`:
 
 ``` lisp
-(quote (quote 1)) -- (SExpression [(Symbol "quote") (LiteralInt 1)])
+(quote (quote 1)) -- => (SExpression [(Symbol "quote") (LiteralInt 1)])
 ```
 
 Once we have the quoted form of an expression, we can manipulate it like any other data structure, like so:
