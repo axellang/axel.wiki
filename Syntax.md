@@ -7,6 +7,8 @@ The first thing you'll notice about a programming language is its syntax. Someti
 
 However, have no fear: While the parentheses might seem strange at first, experienced Lispers attest that the parentheses become unnoticeable over time.
 
+_NOTE In this reference, -- => just means "evaluates to."_
+
 While Axel may look like Lisp on first glance, it also aims to remain close to Haskell where possible. For example, list literals are constructed with square brackets, like so:
 
 ``` lisp
