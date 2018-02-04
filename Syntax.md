@@ -67,3 +67,19 @@ While Axel generally aims to stay closer to Haskell's syntax than those of tradi
 ```
 
 `do`-notation ([Discussion](/axellang/axel/issues/16)), list comprehensions, and ranges are examples of Axel syntax that, while baked into Haskell, are just macros in Axel.
+
+Also, Haskell's common use of infix operators (everything from `Prelude.(+)` to `Control.Lens.(^.)`) can translate to excessive boilerplate when converted to prefix notation. For example the Haskell and Axel versions of the following expression:
+
+``` hs
+-- Haskell
+1 + 2 + 3
+```
+
+``` lisp
+-- Axel
+(+ 1 (+ 2 3))
+```
+
+Infix operators are a common sight in Haskell (e.g. `<$>` instead of `fmap`) and can aid readability significantly in idiomatic Haskell code<sup><i>[citation needed]</i></sup>. Since we're looking to make a syntactic transformation here, a macro is the tool we're looking for. An infix macro will be part of Axel's standard library once it has been implemented ([Discussion](/axellang/axel/issues/13)).
+
+**TODO Idiom brackets**
