@@ -66,4 +66,4 @@ While Axel generally aims to stay closer to Haskell's syntax than those of tradi
 #\a -- In Haskell: 'a'
 ```
 
-`do`-notation ([/axellang/axel/issues/16](Discussion)), list comprehensions, and ranges are examples of Axel syntax that, while baked into Haskell, are just macros in Axel.
+`do`-notation ([Discussion](/axellang/axel/issues/16)), list comprehensions, and ranges are examples of Axel syntax that, while baked into Haskell, are just macros in Axel.
