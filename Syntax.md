@@ -82,4 +82,4 @@ Also, Haskell's common use of infix operators (everything from `Prelude.(+)` to 
 
 Infix operators are a common sight in Haskell (e.g. `<$>` instead of `fmap`) and can aid readability significantly in idiomatic Haskell code<sup><i>[citation needed]</i></sup>. Since we're looking to make a syntactic transformation here, a macro is the tool we're looking for. An infix macro will be part of Axel's standard library once it has been implemented ([Discussion](/axellang/axel/issues/13)).
 
-**TODO Idiom brackets**
+Idiom brackets are a proposed mechanism to improve the ergonomics of working with applicative functors. An idiom bracket macro will likely be part of Axel's standard library once it has been implemented ([Discussion](/axellang/axel/issues/17)).
