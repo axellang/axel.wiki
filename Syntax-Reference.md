@@ -1,0 +1,158 @@
+# Introduction
+
+Axel's semantics are very close to Haskell's – in fact, if you remove Axel's metaprogramming capabilities, you can think of Axel as just an alternate syntax for Haskell. In this article, we'll cover these syntactic differences.
+
+Axel's syntax is modeled off of the Lisp family of programming languages. The main conceptual difference from Haskell is that Axel requires parentheses around all function calls. For example, `foo $ bar (baz quux)` translates into Axel as `(foo (bar (baz quux)))`. This extends to statements as well (e.g. `foo a = a + 1` becomes `(= foo (a) (+ a 1))`). This may seem arbitrary and weird at first, but this style allows for incredible flexibility via [[macros|Introduction to Macros]]. Because Axel programs are represented by trees of nested parentheses, they are very easy to manipulate and reshape to your heart's content. (For an introduction to Axel's metaprogramming system, please see [[Introduction to Macros]].)
+
+Because all Axel programs are written in this parenthesized prefix notation, we need to translate Haskell's basic syntactic constructs (`let` blocks, `case` expressions, `import` statements, etc.) into this parenthesized style. Also, because Axel's syntax is much simpler than Haskell's, many more characters are allowed in identifier names. We'll cover all this below, so keep reading!
+
+# Comments
+
+**Syntax:** `-- some comment`
+
+**Haskell equivalent:** Comments are not currently kept in the transpiled output, but we're working on it (https://github.com/axellang/axel/issues/25)!
+
+**Examples:**
+
+```
+(foo bar) -- Should we be using `foo` here?
+-- TRANSPILES INTO
+(foo bar)
+```
+
+**Description:**
+
+Axel's single-line comment syntax is the same as Haskell's (there is not yet any dedicated syntax for multi-line comments).
+
+# Function Application
+
+**Syntax:** `(foo a b c)`
+
+**Haskell equivalent:** `foo a b c`
+
+**Examples:**
+
+```
+(putStrLn (<> "Hello, " "world!"))
+-- TRANSPILES INTO:
+putStrLn (<> "Hello, " "world!")
+```
+
+**Description:**
+
+Note that infix operators are also applied in prefix form by default, so `(+ 1)` transpiles into `((+) 1)` rather than `(+ 1)`.
+
+# Identifiers
+
+Identifiers (e.g. function names) can contain any character other than `(`, `)`, `{`, `}`, `[`, and `]`, and they must not start with `'`, `\``, or `~`.
+
+Examples of valid Axel identifiers are `fooBar`, `a->b`, `<+>`, and `isn't`. However, `'foo` and `~bar` (for example) would both be considered invalid identifiers.
+
+Any Haskell function can be called from Axel as expected. However, since Axel is less restrictive than Haskell in this regard, an Axel identifier (e.g. `a->b`) might not be valid in Haskell. Thus, we only recommend calling an Axel function from Haskell code if its name is valid in both languages, since Axel has to specially escape characters that Haskell disallows. Currently, the way in which it does so should be considered an implementation detail; thus, escaped function names may change without notice between Axel versions.
+
+# Literals
+
+## `unit`
+
+**Syntax:** `unit` or `Unit`
+
+**Haskell equivalent:** `()`
+
+**Examples:**
+
+```
+(:: main (IO Unit))
+(= main () (pure unit))
+-- TRANSPILES INTO:
+main :: IO ()
+main = pure ()
+```
+
+**Description:**
+
+Since `(` and `)` are reserved characters in Axel, `()` is not a valid identifier name. Thus, the synonyms `Unit` and `unit` are provided for use in Axel. Although it is customary to use `Unit` when you would otherwise use `()` as a type, and `unit` when you would otherwise use `()` as a value, they both transpile to the same Haskell token and thus are interchangeable.
+
+## `list`, `[]`
+
+**Syntax:** `(list listItem1 listItem2 ... listItemN)` or `[listItem1 listItem2 ... listItemN]
+
+**Haskell equivalent:** `[listItem1, listItem2, ..., listItemN]`
+
+**Examples:**
+
+```
+[(putStr "Hello, ") (putStr "world!")]
+(length (list))
+-- TRANSPILES INTO:
+[putStr "Hello, ", putStr "world!"]
+length []
+```
+
+**Description:**
+
+The use of the `[...]` literal syntax is preferred (the `list` special form is provided for use in macros).
+
+## `List`
+
+**Syntax:** `List`
+
+**Haskell equivalent:** `[]`
+
+**Examples:**
+
+```
+(:: foo (List Int))
+-- TRANSPILES INTO:
+foo :: [Int]
+```
+
+**Description:**
+
+`List` is provided as the type-level equivalent of Haskell's `[]` (since `[` and `]` are reserved characters in Axel).
+
+## `raw`
+
+**Syntax:** `(raw "some Haskell statement")` or `(raw "some Haskell expression")`
+
+**Haskell equivalent:** The Haskell statement or expression provided.
+
+**Examples:**
+
+```
+(raw "foo :: Foo")
+(= foo () (bar (raw "@Baz"))) -- Transpiles into: foo = bar @Baz
+-- TRANSPILES INTO
+foo :: Foo
+foo = bar @Baz
+```
+
+**Description:**
+
+Axel doesn't currently support all of Haskell's syntax natively (but we're working on it! https://github.com/axellang/axel/issues/2). So, if you run into a limitation of Axel's syntax, or just want to quickly use a Haskell snippet inside an Axel program, you can use Axel's provided escape-hatch: `raw`.
+
+For example, if you want to use Template Haskell inside an Axel program – e.g. `makeLenses ''Foo` – just wrap the statement with a call to `raw` and everything will work as you expect – e.g. `(raw "makeLenses ''Foo")`. Or, let's say you want to use a type application, which doesn't yet have dedicated Axel syntax – e.g. `foo @Bar baz`. Use `raw`, like so: `(foo (raw "@Bar") baz)`.
+
+This even means that you can gradually convert a Haskell file to Axel, by wrapping each statement in its own call to `raw` and then converting them as you find convenient!
+
+## `=`
+
+**Syntax:** `(= functionName (arg1 arg2 ... argN) functionBody optionalWhereBinding1 optionalWhereBinding2 ... optionalWhereBindingN)
+
+**Transpiles into:**
+```
+functionName arg1 arg2 ... argN = functionBody
+  where
+    optionalWhereBinding1
+    optionalWhereBinding2
+    ...
+    optionalWhereBindingN
+```
+
+**Examples:**
+```
+(= foo () (go "Hello, world!")
+  (:: go (IO unit))
+  (= go 
+```
+
+## **TODO Finish**
