@@ -10,6 +10,22 @@ Axel's syntax is modeled off of the Lisp family of programming languages. The ma
 
 Because all Axel programs are written in this parenthesized prefix notation, we need to translate Haskell's basic syntactic constructs (`let` blocks, `case` expressions, `import` statements, etc.) into this parenthesized style. We'll start with Axel's statement special forms (`=`, `import`, etc.) and then move on to its expression special forms (`let`, `case`, etc.).
 
+## `--`
+
+**Syntax:** `-- some comment`
+
+**Transpiles into:** Nothing.
+
+**Example:**
+
+```
+(foo bar) -- Should we be using `foo` here?
+```
+
+**Description:**
+
+Axel's comment syntax is 
+
 ## `raw`
 
 **Syntax:** `(raw "some Haskell statement")` or `(raw "some Haskell expression")`
