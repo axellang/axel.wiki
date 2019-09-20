@@ -74,7 +74,7 @@ Since `(` and `)` are reserved characters in Axel, `()` is not a valid identifie
 
 ## `list`, `[]`
 
-**Syntax:** `(list listItem1 listItem2 ... listItemN)` or `[listItem1 listItem2 ... listItemN]
+**Syntax:** `(list listItem1 listItem2 ... listItemN)` or `[listItem1 listItem2 ... listItemN]`
 
 **Haskell equivalent:** `[listItem1, listItem2, ..., listItemN]`
 
@@ -128,10 +128,19 @@ functionName arg1 arg2 ... argN = functionBody
 
 **Examples:**
 ```
-(= foo () (go "Hello, world!")
-  (:: go (IO unit))
-  (= go 
+(= foo (message) (go message)
+  (:: go (-> String (IO Unit)))
+  (= go () putStrLn))
+-- TRANSPILES INTO:
+foo message = go message
+  where
+    go :: String -> IO ()
+    go = putStrLn
 ```
+
+**Description:**
+
+Whenever your definition has an associated type signature, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.) However, for lightweight function definitions (e.g. as a `where` binding), `=` can be useful as a lightweight alternative to `def`.
 
 # Other
 
