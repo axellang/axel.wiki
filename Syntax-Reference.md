@@ -114,7 +114,7 @@ foo :: [Int]
 
 ## `=`
 
-**Syntax:** `(= functionName (arg1 arg2 ... argN) functionBody optionalWhereBinding1 optionalWhereBinding2 ... optionalWhereBindingN)
+**Syntax:** `(= functionName (arg1 arg2 ... argN) functionBody optionalWhereBinding1 optionalWhereBinding2 ... optionalWhereBindingN)`
 
 **Transpiles into:**
 ```
