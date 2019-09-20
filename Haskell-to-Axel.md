@@ -12,6 +12,19 @@ Because all Axel programs are written in this parenthesized prefix notation, we 
 
 ## `raw`
 
+**Syntax:** `(raw "<some Haskell statement>")` or `(raw "<some Haskell expression>")
+
+**Transpiles into:** The Haskell statement or expression provided.
+
+**Example:**
+
+```
+(raw "foo :: Foo") -- Transpiles into: foo :: Foo
+(= foo () (raw "bar @Baz")) -- Transpiles into: foo = bar @Baz
+```
+
+**Description:**
+
 Axel doesn't currently support all of Haskell's syntax natively (but we're working on it! https://github.com/axellang/axel/issues/2). So, if you run into a limitation of Axel's syntax, or just want to quickly use a Haskell snippet inside an Axel program, you can use Axel's provided escape-hatch: `raw`.
 
 For example, if you want to use Template Haskell inside an Axel program – e.g. `makeLenses ''Foo` – just wrap the statement with a call to `raw` and everything will work as you expect – e.g. `(raw "makeLenses ''Foo")`. Or, let's say you want to use a type application, which doesn't yet have dedicated Axel syntax – e.g. `foo @Bar baz`. Use `raw`, like so: `(foo (raw "@Bar") baz)`.
