@@ -26,6 +26,8 @@ Axel's single-line comment syntax is the same as Haskell's (there is not yet any
 
 # Function Application
 
+## `(...)`
+
 **Syntax:** `(foo a b c)`
 
 **Haskell equivalent:** `foo a b c`
@@ -41,6 +43,27 @@ putStrLn (<> "Hello, " "world!")
 **Description:**
 
 Note that infix operators are also applied in prefix form by default, so `(+ 1)` transpiles into `((+) 1)` rather than `(+ 1)`.
+
+## `{...}`
+
+**Syntax:** `{arg1 function arg2}`
+
+**Haskell equivalent: `arg1 \`function\` arg2`, but `function` can be any valid Axel form (instead of just a symbol, as in Haskell).
+
+**Examples:**
+```
+{1 + 2}
+{'a' elem "abc"}
+{'a' (\ (x y) (elem x y)) "abc"}
+-- TRANSPILES INTO:
+1 + 2
+'a' `elem` "abc"
+(\x y -> elem x y) 'a' "abc"
+```
+
+**Description:**
+
+`{a op b}` is converted by the parser into `(applyInfix a op b)`. `applyInfix` is a macro from the Axel standard library which transpiles its input into the form `(op a b)`. (This is a great example of macros extending the syntactic flexibility of the language! Admittedly, the `{...}` syntax is hardwired in for `applyInfix` since infix application is extremely common in Haskell programs.)
 
 # Identifiers
 
