@@ -142,6 +142,24 @@ foo message = go message
 
 Whenever your definition has an associated type signature, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.) However, for lightweight function definitions (e.g. as a `where` binding), `=` can be useful as a lightweight alternative to `def`.
 
+## `::`
+
+**Syntax:** `(:: functionName functionType)`
+
+**Haskell equivalent:** `functionName :: functionType`
+
+**Examples:**
+
+```
+(:: foo Int)
+-- TRANSPILES INTO:
+foo :: Int
+```
+
+**Description:**
+
+Whenever your type signature has an associated definition, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.)
+
 # Other
 
 ## `raw`
