@@ -110,6 +110,31 @@ foo :: [Int]
 
 `List` is provided as the type-level equivalent of Haskell's `[]` (since `[` and `]` are reserved characters in Axel).
 
+# Statements
+
+## `=`
+
+**Syntax:** `(= functionName (arg1 arg2 ... argN) functionBody optionalWhereBinding1 optionalWhereBinding2 ... optionalWhereBindingN)
+
+**Transpiles into:**
+```
+functionName arg1 arg2 ... argN = functionBody
+  where
+    optionalWhereBinding1
+    optionalWhereBinding2
+    ...
+    optionalWhereBindingN
+```
+
+**Examples:**
+```
+(= foo () (go "Hello, world!")
+  (:: go (IO unit))
+  (= go 
+```
+
+# Other
+
 ## `raw`
 
 **Syntax:** `(raw "some Haskell statement")` or `(raw "some Haskell expression")`
@@ -134,25 +159,4 @@ For example, if you want to use Template Haskell inside an Axel program – e.g.
 
 This even means that you can gradually convert a Haskell file to Axel, by wrapping each statement in its own call to `raw` and then converting them as you find convenient!
 
-## `=`
-
-**Syntax:** `(= functionName (arg1 arg2 ... argN) functionBody optionalWhereBinding1 optionalWhereBinding2 ... optionalWhereBindingN)
-
-**Transpiles into:**
-```
-functionName arg1 arg2 ... argN = functionBody
-  where
-    optionalWhereBinding1
-    optionalWhereBinding2
-    ...
-    optionalWhereBindingN
-```
-
-**Examples:**
-```
-(= foo () (go "Hello, world!")
-  (:: go (IO unit))
-  (= go 
-```
-
-## **TODO Finish**
+# **TODO Finish**
