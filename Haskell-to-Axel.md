@@ -12,7 +12,7 @@ Because all Axel programs are written in this parenthesized prefix notation, we 
 
 ## `raw`
 
-**Syntax:** `(raw "<some Haskell statement>")` or `(raw "<some Haskell expression>")
+**Syntax:** `(raw "\<some Haskell statement\>")` or `(raw "\<some Haskell expression\>")`
 
 **Transpiles into:** The Haskell statement or expression provided.
 
