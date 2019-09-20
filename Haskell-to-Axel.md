@@ -24,7 +24,7 @@ Because all Axel programs are written in this parenthesized prefix notation, we 
 
 **Description:**
 
-Axel's comment syntax is 
+Axel's single-line comment syntax is the same as Haskell's (there is not yet any dedicated syntax for multi-line comments).
 
 ## `raw`
 
