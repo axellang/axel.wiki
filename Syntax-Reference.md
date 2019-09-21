@@ -6,7 +6,9 @@ Axel's syntax is modeled off of the Lisp family of programming languages. The ma
 
 Because all Axel programs are written in this parenthesized prefix notation, we need to translate Haskell's basic syntactic constructs (`let` blocks, `case` expressions, `import` statements, etc.) into this parenthesized style. Also, because Axel's syntax is much simpler than Haskell's, many more characters are allowed in identifier names. We'll cover all this below, so keep reading!
 
-# Comments
+# The Basics
+
+## `--` (Comments)
 
 **Syntax:** `-- some comment`
 
@@ -20,13 +22,35 @@ Because all Axel programs are written in this parenthesized prefix notation, we 
 (foo bar)
 ```
 
+## `raw` (Raw Haskell injection)
+
+**Syntax:** `(raw "some Haskell statement")` or `(raw "some Haskell expression")`
+
+**Haskell equivalent:** The Haskell statement or expression provided.
+
+**Examples:**
+
+```
+(raw "foo :: Foo")
+(= foo () (bar (raw "@Baz"))) -- Transpiles into: foo = bar @Baz
+-- TRANSPILES INTO
+foo :: Foo
+foo = bar @Baz
+```
+
+**Description:**
+
+Axel doesn't currently support all of Haskell's syntax natively (but we're working on it! https://github.com/axellang/axel/issues/2). So, if you run into a limitation of Axel's syntax, or just want to quickly use a Haskell snippet inside an Axel program, you can use Axel's provided escape-hatch: `raw`.
+
+For example, if you want to use Template Haskell inside an Axel program – e.g. `makeLenses ''Foo` – just wrap the statement with a call to `raw` and everything will work as you expect – e.g. `(raw "makeLenses ''Foo")`. Or, let's say you want to use a type application, which doesn't yet have dedicated Axel syntax – e.g. `foo @Bar baz`. Use `raw`, like so: `(foo (raw "@Bar") baz)`.
+
+This even means that you can gradually convert a Haskell file to Axel, by wrapping each statement in its own call to `raw` and then converting them as you find convenient!
+
 **Description:**
 
 Axel's single-line comment syntax is the same as Haskell's (there is not yet any dedicated syntax for multi-line comments).
 
-# Function Application
-
-## `(...)`
+## `(...)` (Function Application)
 
 **Syntax:** `(foo a b c)`
 
@@ -44,7 +68,7 @@ putStrLn (<> "Hello, " "world!")
 
 Note that infix operators are also applied in prefix form by default, so `(+ 1)` transpiles into `((+) 1)` rather than `(+ 1)`.
 
-## `{...}`
+## `{...}` (Infix Function Application)
 
 **Syntax:** `{arg1 function arg2}`
 
@@ -75,7 +99,7 @@ Any Haskell function can be called from Axel as expected. However, since Axel is
 
 # Literals
 
-## `unit`
+## `unit` (Unit Syntax)
 
 **Syntax:** `unit` or `Unit`
 
@@ -95,7 +119,7 @@ main = pure ()
 
 Since `(` and `)` are reserved characters in Axel, `()` is not a valid identifier name. Thus, the synonyms `Unit` and `unit` are provided for use in Axel. Although it is customary to use `Unit` when you would otherwise use `()` as a type, and `unit` when you would otherwise use `()` as a value, they both transpile to the same Haskell token and thus are interchangeable.
 
-## `list`, `[]`
+## `list`, `[]` (List Syntax)
 
 **Syntax:** `(list listItem1 listItem2 ... listItemN)` or `[listItem1 listItem2 ... listItemN]`
 
@@ -115,7 +139,7 @@ length []
 
 The use of the `[...]` literal syntax is preferred (the `list` special form is provided for use in macros).
 
-## `List`
+## `List` (List type syntax)
 
 **Syntax:** `List`
 
@@ -135,7 +159,7 @@ foo :: [Int]
 
 # Statements
 
-## `=`
+## `=` (Top-level Binding)
 
 **Syntax:** `(= functionName (arg1 arg2 ... argN) functionBody optionalWhereBinding1 optionalWhereBinding2 ... optionalWhereBindingN)`
 
@@ -165,7 +189,7 @@ foo message = go message
 
 Whenever your definition has an associated type signature, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.) However, for lightweight function definitions (e.g. as a `where` binding), `=` can be useful as a lightweight alternative to `def`.
 
-## `::`
+## `::` (Type Signature)
 
 **Syntax:** `(:: functionName functionType)`
 
@@ -182,31 +206,5 @@ foo :: Int
 **Description:**
 
 Whenever your type signature has an associated definition, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.)
-
-# Other
-
-## `raw`
-
-**Syntax:** `(raw "some Haskell statement")` or `(raw "some Haskell expression")`
-
-**Haskell equivalent:** The Haskell statement or expression provided.
-
-**Examples:**
-
-```
-(raw "foo :: Foo")
-(= foo () (bar (raw "@Baz"))) -- Transpiles into: foo = bar @Baz
--- TRANSPILES INTO
-foo :: Foo
-foo = bar @Baz
-```
-
-**Description:**
-
-Axel doesn't currently support all of Haskell's syntax natively (but we're working on it! https://github.com/axellang/axel/issues/2). So, if you run into a limitation of Axel's syntax, or just want to quickly use a Haskell snippet inside an Axel program, you can use Axel's provided escape-hatch: `raw`.
-
-For example, if you want to use Template Haskell inside an Axel program – e.g. `makeLenses ''Foo` – just wrap the statement with a call to `raw` and everything will work as you expect – e.g. `(raw "makeLenses ''Foo")`. Or, let's say you want to use a type application, which doesn't yet have dedicated Axel syntax – e.g. `foo @Bar baz`. Use `raw`, like so: `(foo (raw "@Bar") baz)`.
-
-This even means that you can gradually convert a Haskell file to Axel, by wrapping each statement in its own call to `raw` and then converting them as you find convenient!
 
 # **TODO Finish**
