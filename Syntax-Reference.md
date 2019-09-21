@@ -22,7 +22,7 @@ Because all Axel programs are written in this parenthesized prefix notation, we 
 (foo bar)
 ```
 
-## `raw` (Raw Haskell injection)
+## `raw` (Raw Haskell Injection)
 
 **Syntax:** `(raw "some Haskell statement")` or `(raw "some Haskell expression")`
 
