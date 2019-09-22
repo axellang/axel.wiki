@@ -231,7 +231,7 @@ foo message = go message
 
 **Notes:**
 
-Whenever your definition has an associated type signature, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.) However, for lightweight function definitions (e.g. as a `where` binding), `=` can be useful as a lightweight alternative to `def`.
+Whenever your definition has an associated type signature, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.) However, for function definitions that aren't top-level statements (e.g. `where` bindings), `=` can be useful as a lightweight alternative to `def`.
 
 ## `::` (Type Signature)
 
@@ -249,7 +249,7 @@ foo :: Int
 
 **Notes:**
 
-Whenever your type signature has an associated definition, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.)
+Whenever your type signature has an associated definition, use `def` instead of `::` and `=`. (The documentation for `def` contains a more detailed discussion.)
 
 ## `def` (Macro-Friendly Function Definition)
 
