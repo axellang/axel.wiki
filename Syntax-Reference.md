@@ -358,4 +358,4 @@ Unlike in Haskell, the "right hand side" of the declaration doesn't need to cont
 
 # Metaprogramming
 
-## TODO (`'`, `\``, `~`, `~@`, `importm`, `=macro`, `defmacro`, `syntaxQuote`)
+## TODO (`'`, `` ` ``, `~`, `~@`, `importm`, `=macro`, `defmacro`, `syntaxQuote`)
