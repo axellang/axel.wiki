@@ -42,7 +42,7 @@ foo :: Foo
 foo = bar @Baz
 ```
 
-**Description:**
+**Notes:**
 
 Axel doesn't currently support all of Haskell's syntax natively (but we're working on it! https://github.com/axellang/axel/issues/2). So, if you run into a limitation of Axel's syntax, or just want to quickly use a Haskell snippet inside an Axel program, you can use Axel's provided escape-hatch: `raw`.
 
@@ -50,7 +50,7 @@ For example, if you want to use Template Haskell inside an Axel program – e.g.
 
 This even means that you can gradually convert a Haskell file to Axel, by wrapping each statement in its own call to `raw` and then converting them as you find convenient!
 
-**Description:**
+**Notes:**
 
 Axel's single-line comment syntax is the same as Haskell's (there is not yet any dedicated syntax for multi-line comments).
 
@@ -68,7 +68,7 @@ Axel's single-line comment syntax is the same as Haskell's (there is not yet any
 putStrLn (<> "Hello, " "world!")
 ```
 
-**Description:**
+**Notes:**
 
 Note that infix operators are also applied in prefix form by default, so `(+ 1)` transpiles into `((+) 1)` rather than `(+ 1)`.
 
@@ -89,7 +89,7 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 (\x y -> elem x y) 'a' "abc"
 ```
 
-**Description:**
+**Notes:**
 
 `{a op b}` is converted by the parser into `(applyInfix a op b)`. `applyInfix` is a macro from the Axel standard library which transpiles its input into the form `(op a b)`. (This is a great example of macros extending the syntactic flexibility of the language! Admittedly, the `{...}` syntax is hardwired in for `applyInfix` since infix application is extremely common in Haskell programs.)
 
@@ -119,7 +119,7 @@ main :: IO ()
 main = pure ()
 ```
 
-**Description:**
+**Notes:**
 
 Since `(` and `)` are reserved characters in Axel, `()` is not a valid identifier name. Thus, the synonyms `Unit` and `unit` are provided for use in Axel. Although it is customary to use `Unit` when you would otherwise use `()` as a type, and `unit` when you would otherwise use `()` as a value, they both transpile to the same Haskell token and thus are interchangeable.
 
@@ -139,7 +139,7 @@ Since `(` and `)` are reserved characters in Axel, `()` is not a valid identifie
 length []
 ```
 
-**Description:**
+**Notes:**
 
 The use of the `[...]` literal syntax is preferred (the `list` special form is provided for use in macros).
 
@@ -157,7 +157,7 @@ The use of the `[...]` literal syntax is preferred (the `list` special form is p
 foo :: [Int]
 ```
 
-**Description:**
+**Notes:**
 
 `List` is provided as the type-level equivalent of Haskell's `[]` (since `[` and `]` are reserved characters in Axel).
 
@@ -266,6 +266,28 @@ instance (constraint1, constraint2, ..., constraintN) => instanceHead where
 instance (Eq a) => Foo a where
   foo = (==)
   bar x = x
+```
+
+## `data` (ADT Definition)
+
+**Syntax:** `(data dataType constructor1 constructor2 ... constructorN)`
+
+**Transpiles into:**
+
+```hs
+data dataType = constructor1 | constructor2 | ... | constructorN
+```
+
+**Examples:**
+
+```
+(data (Maybe a)
+  (Just a)
+  Nothing)
+-- TRANSPILES INTO:
+data Maybe a
+  = Just a
+  | Nothing
 ```
 
 # **TODO Finish**
