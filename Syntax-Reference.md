@@ -6,6 +6,10 @@ Axel's semantics are very close to Haskell's – in fact, if you remove Axel's m
 
 Because all Axel programs are written in this parenthesized prefix notation, we need to translate Haskell's basic syntactic constructs (`let` blocks, `case` expressions, `import` statements, etc.) into this parenthesized style. Also, because Axel's syntax is much simpler than Haskell's, many more characters are allowed in identifier names. We'll cover all this below, so keep reading!
 
+# tl;dr (Haskell → Axel Examples)
+
+**TODO**
+
 # The Basics
 
 ## `--` (Comments)
