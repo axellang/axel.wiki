@@ -8,7 +8,7 @@ Because all Axel programs are written in this parenthesized prefix notation, we 
 
 # tl;dr (Haskell → Axel Examples)
 
-**TODO**
+## TODO
 
 # The Basics
 
@@ -350,12 +350,12 @@ newtype Id a = Id a
 
 Unlike in Haskell, the "right hand side" of the declaration doesn't need to contain the newtype name again (e.g. `EmailAddress` and `Id` are automatically added in the above transpilation examples).
 
-## **TODO Finish**
+## TODO (`import`, `importq`, `pragma`, `module`, `type`)
 
 # Expression Special Forms
 
-## **TODO**
+## TODO
 
 # Metaprogramming
 
-## **TODO**
+## TODO (`'`, ````, `~`, `~@`, `importm`, `=macro`)
