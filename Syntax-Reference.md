@@ -159,7 +159,7 @@ foo :: [Int]
 
 # Statements
 
-## `=` (Top-level Binding)
+## `=` (Function Definition)
 
 **Syntax:** `(= functionName (arg1 arg2 ... argN) functionBody optionalWhereBinding1 optionalWhereBinding2 ... optionalWhereBindingN)`
 
