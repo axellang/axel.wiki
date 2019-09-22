@@ -354,8 +354,8 @@ Unlike in Haskell, the "right hand side" of the declaration doesn't need to cont
 
 # Expression Special Forms
 
-## **TODO Finish**
+## **TODO**
 
 # Metaprogramming
 
-## **TODO Finish**
+## **TODO**
