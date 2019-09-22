@@ -290,4 +290,24 @@ data Maybe a
   | Nothing
 ```
 
+## `newtype` (Newtype Definition)
+
+**Syntax:** `(newtype name wrappedType)` OR `(newtype (name arg1 arg2 ... argN) wrappedType)`
+
+**Transpiles into:** `newtype name = name wrappedType` OR `newtype name arg1 arg2 ... argN = name wrappedType`
+
+**Examples:**
+
+```
+(newtype EmailAddress String)
+(newtype (Id a) a)
+-- TRANSPILES INTO:
+newtype EmailAddress = EmailAddress String
+newtype Id a = Id a
+```
+
+**Notes:**
+
+Unlike in Haskell, the "right hand side" of the declaration doesn't need to contain the newtype name again (e.g. `EmailAddress` and `Id` are automatically added in the above transpilation examples).
+
 # **TODO Finish**
