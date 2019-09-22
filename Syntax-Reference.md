@@ -209,12 +209,12 @@ Whenever your type signature has an associated definition, use `def` instead of 
 
 ## `class` (Typeclass Definition)
 
-**Syntax:** `(class classHead classSigOrDef1 classSigOrDef2 ... classSigOrDefN)`
+**Syntax:** `(class (constraint1 constraint2 ... constraintN) classHead classSigOrDef1 classSigOrDef2 ... classSigOrDefN)`
 
 **Haskell equivalent:**
 
 ```hs
-class classHead where
+class (constraint1, constraint2, ..., constraintN) => classHead where
   classSigOrDef1
   classSigOrDef2
   ...
@@ -224,14 +224,14 @@ class classHead where
 **Examples:**
 
 ```
-(class (Foo a)
+(class ((Eq a)) (Foo a)
   (:: foo {a -> {a -> Bool}})
   (= foo () ==)
 
   (:: bar {b -> b})
   (= bar (x) x))
 -- TRANSPILES INTO:
-class Foo a where
+class (Eq a) => Foo a where
   foo :: a -> a -> Bool
   foo = (==)
 
@@ -255,7 +255,7 @@ instance (constraint1, constraint2, ..., constraintN) => instanceHead where
 **Examples:**
 
 ```
-(instance (Eq a) (Foo a)
+(instance ((Eq a)) (Foo a)
   (= foo (_ _) True)
   (= bar (x) x))
 -- TRANSPILES INTO:
