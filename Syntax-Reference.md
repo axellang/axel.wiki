@@ -229,7 +229,7 @@ foo message = go message
     go = putStrLn
 ```
 
-**Description:**
+**Notes:**
 
 Whenever your definition has an associated type signature, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.) However, for lightweight function definitions (e.g. as a `where` binding), `=` can be useful as a lightweight alternative to `def`.
 
@@ -247,9 +247,23 @@ Whenever your definition has an associated type signature, use `def` instead of 
 foo :: Int
 ```
 
-**Description:**
+**Notes:**
 
 Whenever your type signature has an associated definition, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.)
+
+## `def` (Macro-Friendly Function Definition)
+
+**Syntax: TODO**
+
+**Transpiles into: TODO**
+
+**Examples: TODO**
+
+**Notes:**
+
+Because top-level statements are only allowed to rely on those before them in the presence of macros, type signatures should come *after* function definitions if those function definitions contain calls to macros. Otherwise, if the type signature came before, the environment available to the macro definition would contain a type signature with no associated definition (since the definition is still being compiled!).
+
+However, placing type signatures after function definitions is non-standard Haskell (and thus Axel) style, and so the `def` macro from the standard library handles type signature placement for us – while still keeping our function definitions Haskell-like.
 
 ## `class` (Typeclass Definition)
 
