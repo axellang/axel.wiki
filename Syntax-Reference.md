@@ -103,6 +103,44 @@ Any Haskell function can be called from Axel as expected. However, since Axel is
 
 # Literals
 
+## `#\` (Character Literal)
+
+**Syntax:** `#\x`
+
+**Transpiles into:** `'x'`
+
+**Examples:**
+
+```
+#\A
+#\\
+#\'
+-- TRANSPILES INTO:
+'A'
+'\\'
+'\''
+```
+
+**Notes:**
+
+This character literal syntax is borrowed from Lisps like Common Lisp and Racket. Axel can't use Haskell's character literal syntax because the quote character (`'`) is reserved for Axel's metaprogramming facilities (for example, `'a'` is interpreted in Axel as a quotation of a symbol named `a'`).
+
+## Integer Literals
+
+**Notes:**
+
+This is the same as in Haskell. Support for floats, etc. are in progress.
+
+## `"..."` (String Literals)
+
+**Syntax:** `"some string \""`
+
+**Transpiles into: `"some string \""`
+
+**Notes:**
+
+This is the same as in Haskell.
+
 ## `unit` (Unit Syntax)
 
 **Syntax:** `unit` or `Unit`
