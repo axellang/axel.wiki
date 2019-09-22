@@ -163,8 +163,8 @@ foo :: [Int]
 
 **Syntax:** `(= functionName (arg1 arg2 ... argN) functionBody optionalWhereBinding1 optionalWhereBinding2 ... optionalWhereBindingN)`
 
-**Transpiles into:**
-```
+**Haskell equivalent:**
+```hs
 functionName arg1 arg2 ... argN = functionBody
   where
     optionalWhereBinding1
@@ -209,6 +209,59 @@ Whenever your type signature has an associated definition, use `def` instead of 
 
 ## `class` (Typeclass Definition)
 
+**Syntax:** `(class classHead classSigOrDef1 classSigOrDef2 ... classSigOrDefN)`
 
+**Haskell equivalent:**
+
+```hs
+class classHead where
+  classSigOrDef1
+  classSigOrDef2
+  ...
+  classSigOrDefN
+```
+
+**Examples:**
+
+```
+(class (Foo a)
+  (:: foo {a -> {a -> Bool}})
+  (= foo () ==)
+
+  (:: bar {b -> b})
+  (= bar (x) x))
+-- TRANSPILES INTO:
+class Foo a where
+  foo :: a -> a -> Bool
+  foo = (==)
+
+  bar :: a -> a
+```
+
+## `instance` (Typeclass Instance)
+
+**Syntax:** `(instance (constraint1 constraint2 ... constraintN) instanceHead instanceDef1 instanceDef2 ... instanceDefN)`
+
+**Haskell equivalent:**
+
+```hs
+instance (constraint1, constraint2, ..., constraintN) => instanceHead where
+  instanceDef1
+  instanceDef2
+  ...
+  instanceDefN
+```
+
+**Examples:**
+
+```
+(instance (Eq a) (Foo a)
+  (= foo (_ _) True)
+  (= bar (x) x))
+-- TRANSPILES INTO:
+instance (Eq a) => Foo a where
+  foo = (==)
+  bar x = x
+```
 
 # **TODO Finish**
