@@ -350,12 +350,12 @@ newtype Id a = Id a
 
 Unlike in Haskell, the "right hand side" of the declaration doesn't need to contain the newtype name again (e.g. `EmailAddress` and `Id` are automatically added in the above transpilation examples).
 
-## TODO (`import`, `importq`, `pragma`, `module`, `type`)
+## TODO (`def`, `import`, `importq`, `pragma`, `module`, `type`)
 
 # Expression Special Forms
 
-## TODO
+## TODO (`case`, `\`, `if`, `let`, `raw`, `record`, `recordType`, `do'`, `\case`)
 
 # Metaprogramming
 
-## TODO (`'`, ````, `~`, `~@`, `importm`, `=macro`)
+## TODO (`'`, ````, `~`, `~@`, `importm`, `=macro`, `defmacro`, `syntaxQuote`)
