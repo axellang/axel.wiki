@@ -201,7 +201,7 @@ foo :: [Int]
 
 `List` is provided as the type-level equivalent of Haskell's `[]` (since `[` and `]` are reserved characters in Axel).
 
-# Statements
+# Statement Special Forms
 
 ## `=` (Function Definition)
 
@@ -350,4 +350,12 @@ newtype Id a = Id a
 
 Unlike in Haskell, the "right hand side" of the declaration doesn't need to contain the newtype name again (e.g. `EmailAddress` and `Id` are automatically added in the above transpilation examples).
 
-# **TODO Finish**
+## **TODO Finish**
+
+# Expression Special Forms
+
+## **TODO Finish**
+
+# Metaprogramming
+
+## **TODO Finish**
