@@ -2,7 +2,7 @@
 
 Axel's semantics are very close to Haskell's – in fact, if you remove Axel's metaprogramming capabilities, you can think of Axel as just an alternate syntax for Haskell. In this article, we'll cover these syntactic differences.
 
-Axel's syntax is modeled off of the Lisp family of programming languages. The main conceptual difference from Haskell is that Axel requires parentheses around all function calls. For example, `foo $ bar (baz quux)` translates into Axel as `(foo (bar (baz quux)))`. This extends to statements as well (e.g. `foo a = a + 1` becomes `(= foo (a) (+ a 1))`). This may seem arbitrary and weird at first, but this style allows for incredible flexibility via [[macros|Introduction to Macros]]. Because Axel programs are represented by trees of nested parentheses, they are very easy to manipulate and reshape to your heart's content. (For an introduction to Axel's metaprogramming system, please see [[Introduction to Macros]].)
+*Axel's syntax is modeled off of the Lisp family of programming languages.* The main conceptual difference from Haskell is that Axel requires parentheses around all function calls. For example, `foo $ bar (baz quux)` translates into Axel as `(foo (bar (baz quux)))`. This extends to statements as well (e.g. `foo a = a + 1` becomes `(= foo (a) (+ a 1))`). This may seem arbitrary and weird at first, but this style allows for incredible flexibility via [[macros|Introduction to Macros]]. Because Axel programs are represented by trees of nested parentheses, they are very easy to manipulate and reshape to your heart's content. (For an introduction to Axel's metaprogramming system, please see [[Introduction to Macros]].)
 
 Because all Axel programs are written in this parenthesized prefix notation, we need to translate Haskell's basic syntactic constructs (`let` blocks, `case` expressions, `import` statements, etc.) into this parenthesized style. Also, because Axel's syntax is much simpler than Haskell's, many more characters are allowed in identifier names. We'll cover all this below, so keep reading!
 
@@ -72,7 +72,7 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 **Syntax:** `{arg1 function arg2}`
 
-**Haskell equivalent: `arg1 \`function\` arg2`, but `function` can be any valid Axel form (instead of just a symbol, as in Haskell).
+**Haskell equivalent: `arg1 ``function`` arg2`, but `function` can be any valid Axel form (instead of just a symbol, as in Haskell).
 
 **Examples:**
 ```
@@ -206,5 +206,9 @@ foo :: Int
 **Description:**
 
 Whenever your type signature has an associated definition, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.)
+
+## `class` (Typeclass Definition)
+
+
 
 # **TODO Finish**
