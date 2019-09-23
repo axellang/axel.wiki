@@ -1,6 +1,6 @@
 Welcome to Axel: a purely functional, extensible, and _powerful_ functional programming language!
 
-_Axel is in alpha (see the [welcome blog post](https://axellang.github.io/blog/welcome.html)), so the language and documentation might change at any time._
+_Axel is in alpha (see the [welcome blog post](https://axellang.github.io/blog/welcome.html)), so the language and documentation might change at any time. (However, we don't expect many drastic changes from here on out.)_
 
 > Whenever you see a link to one of Axel's GitHub issues, that means you can help shape the future of Axel! We'd love it if you'd chime in to the conversation and give your feedback.
 
