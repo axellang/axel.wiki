@@ -26,6 +26,10 @@ Because all Axel programs are written in this parenthesized prefix notation, we 
 (foo bar)
 ```
 
+**Notes:**
+
+Axel's single-line comment syntax is the same as Haskell's (there is not yet any dedicated syntax for multi-line comments).
+
 ## `raw` (Raw Haskell Injection)
 
 **Syntax:** `(raw "some Haskell statement")` or `(raw "some Haskell expression")`
@@ -49,10 +53,6 @@ Axel doesn't currently support all of Haskell's syntax natively (but we're worki
 For example, if you want to use Template Haskell inside an Axel program – e.g. `makeLenses ''Foo` – just wrap the statement with a call to `raw` and everything will work as you expect – e.g. `(raw "makeLenses ''Foo")`. Or, let's say you want to use a type application, which doesn't yet have dedicated Axel syntax – e.g. `foo @Bar baz`. Use `raw`, like so: `(foo (raw "@Bar") baz)`.
 
 This even means that you can gradually convert a Haskell file to Axel, by wrapping each statement in its own call to `raw` and then converting them as you find convenient!
-
-**Notes:**
-
-Axel's single-line comment syntax is the same as Haskell's (there is not yet any dedicated syntax for multi-line comments).
 
 ## `(...)` (Function Application)
 
