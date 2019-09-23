@@ -514,7 +514,41 @@ Axel doesn't currently have an equivalent for the Haskell construction `import q
 
 # Expression Special Forms
 
-## TODO (`case`, `\`, `if`, `let`, `raw`, `record`, `recordType`, `do'`, `\case`)
+## `case` (Case-expressions)
+
+**Syntax:**
+
+```
+(case expr
+  (pattern1 body1)
+  (pattern2 body2)
+  ...
+  (patternN bodyN))
+```
+
+**Haskell equivalent:**
+
+```hs
+case expr of
+  pattern1 -> body1
+  pattern2 -> body2
+  ...
+  patternN -> bodyN
+```
+
+**Examples:**
+
+```
+(case (Just 1)
+  ((Just a) {a + 1})
+  (Nothing 0))
+-- TRANSPILES INTO:
+case Just 1 of
+  Just a -> a + 1
+  Nothing -> 0
+```
+
+## TODO (`\`, `if`, `let`, `raw`, `record`, `recordType`, `do'`, `\case`)
 
 # Metaprogramming
 
