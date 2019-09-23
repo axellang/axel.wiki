@@ -744,4 +744,10 @@ Support for clauses of the form `{pat <- val}` is in progress (https://github.co
 
 # Metaprogramming
 
+## Macro Call
+
+**Notes:**
+
+Wherever a function call is allowed, a macro name may be used instead of the function. In this case, the macro will be called at compile-time, with its arguments being the Abstract Syntax Tree (AST) representations of the Axel forms that were passed to it.
+
 ## TODO (`'`, `` ` ``, `~`, `~@`, `importm`, `=macro`, `defmacro`, `syntaxQuote`)
