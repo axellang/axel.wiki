@@ -205,7 +205,16 @@ foo :: [Int]
 
 ## `=` (Function Definition)
 
-**Syntax:** `(= functionName (arg1 arg2 ... argN) functionBody optionalWhereBinding1 optionalWhereBinding2 ... optionalWhereBindingN)`
+**Syntax:**
+
+```
+(= functionName (arg1 arg2 ... argN)
+  functionBody
+  optionalWhereBinding1
+  optionalWhereBinding2
+  ...
+  optionalWhereBindingN)
+```
 
 **Haskell equivalent:**
 ```hs
@@ -253,7 +262,14 @@ Whenever your type signature has an associated definition, use `def` instead of 
 
 ## `def` (Macro-Friendly Function Definition)
 
-**Syntax:** `(def name typeSignature ((clause1arg1 clause1arg2 ... clause1argN) body1) ((clause2arg1 clause2arg2 ... clause2argN) body2) ... ((clauseNarg1 clauseNarg2 ... clauseNargN) bodyN))`
+**Syntax:**
+```
+(def name typeSignature
+  ((clause1arg1 clause1arg2 ... clause1argN) body1)
+  ((clause2arg1 clause2arg2 ... clause2argN) body2)
+  ...
+  ((clauseNarg1 clauseNarg2 ... clauseNargN) bodyN))
+```
 
 **Transpiles into:**
 
@@ -285,7 +301,15 @@ However, placing type signatures after function definitions is non-standard Hask
 
 ## `class` (Typeclass Definition)
 
-**Syntax:** `(class (constraint1 constraint2 ... constraintN) classHead classSigOrDef1 classSigOrDef2 ... classSigOrDefN)`
+**Syntax:**
+
+```
+(class (constraint1 constraint2 ... constraintN) classHead
+  classSigOrDef1
+  classSigOrDef2
+  ...
+  classSigOrDefN)
+```
 
 **Haskell equivalent:**
 
@@ -316,7 +340,15 @@ class (Eq a) => Foo a where
 
 ## `instance` (Typeclass Instance)
 
-**Syntax:** `(instance (constraint1 constraint2 ... constraintN) instanceHead instanceDef1 instanceDef2 ... instanceDefN)`
+**Syntax:**
+
+```
+(instance (constraint1 constraint2 ... constraintN) instanceHead
+  instanceDef1
+  instanceDef2
+  ...
+  instanceDefN)
+```
 
 **Haskell equivalent:**
 
@@ -342,7 +374,15 @@ instance (Eq a) => Foo a where
 
 ## `data` (ADT Definition)
 
-**Syntax:** `(data dataType constructor1 constructor2 ... constructorN)`
+**Syntax:**
+
+```
+(data dataType
+  constructor1
+  constructor2
+  ...
+  constructorN)
+```
 
 **Transpiles into:**
 
