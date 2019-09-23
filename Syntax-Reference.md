@@ -137,7 +137,7 @@ This is the same as in Haskell. Support for floats, etc. are in progress.
 
 **Syntax:** `"some string \""`
 
-**Transpiles into: `"some string \""`
+**Transpiles into:** `"some string \""`
 
 **Notes:**
 
