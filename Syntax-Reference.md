@@ -76,7 +76,7 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 **Syntax:** `{arg1 function arg2}`
 
-**Haskell equivalent: `arg1 ``function`` arg2`, but `function` can be any valid Axel form (instead of just a symbol, as in Haskell).
+**Haskell equivalent:** `arg1 ``function`` arg2`, but `function` can be any valid Axel form (instead of just a symbol, as in Haskell).
 
 **Examples:**
 ```
@@ -109,7 +109,7 @@ Any Haskell function can be called from Axel as expected. However, since Axel is
 
 **Syntax:** `#\x`
 
-**Transpiles into:** `'x'`
+**Haskell equivalent:** `'x'`
 
 **Examples:**
 
@@ -137,7 +137,7 @@ This is the same as in Haskell. Support for floats, etc. are in progress.
 
 **Syntax:** `"some string \""`
 
-**Transpiles into:** `"some string \""`
+**Haskell equivalent:** `"some string \""`
 
 **Notes:**
 
@@ -271,7 +271,7 @@ Whenever your type signature has an associated definition, use `def` instead of 
   ((clauseNarg1 clauseNarg2 ... clauseNargN) bodyN))
 ```
 
-**Transpiles into:**
+**Haskell equivalent:**
 
 ```hs
 name :: typeSignature
@@ -384,7 +384,7 @@ instance (Eq a) => Foo a where
   constructorN)
 ```
 
-**Transpiles into:**
+**Haskell equivalent:**
 
 ```hs
 data dataType = constructor1 | constructor2 | ... | constructorN
@@ -406,7 +406,7 @@ data Maybe a
 
 **Syntax:** `(newtype name wrappedType)` OR `(newtype (name arg1 arg2 ... argN) wrappedType)`
 
-**Transpiles into:** `newtype name = name wrappedType` OR `newtype name arg1 arg2 ... argN = name wrappedType`
+**Haskell equivalent:** `newtype name = name wrappedType` OR `newtype name arg1 arg2 ... argN = name wrappedType`
 
 **Examples:**
 
@@ -426,7 +426,7 @@ Unlike in Haskell, the "right hand side" of the declaration doesn't need to cont
 
 **Syntax:** `(type typeHead wrappedType)`
 
-**Transpiles into:** `type typeHead = wrappedType`
+**Haskell equivalent:** `type typeHead = wrappedType`
 
 **Examples:**
 
@@ -442,7 +442,7 @@ type Id a = a
 
 **Syntax:** `(module moduleIdentifier)`
 
-**Transpiles into:** `module moduleIdentifier where`
+**Haskell equivalent:** `module moduleIdentifier where`
 
 **Examples:**
 
@@ -460,7 +460,7 @@ Explicit export lists are not yet implemented, but we're working on it! Unlike i
 
 **Syntax:** `(pragma "some pragma")`
 
-**Transpiles into: `{-# some pragma #-}`
+**Haskell equivalent:** `{-# some pragma #-}`
 
 **Examples:**
 
