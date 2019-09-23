@@ -548,7 +548,73 @@ case Just 1 of
   Nothing -> 0
 ```
 
-## TODO (`\`, `if`, `let`, `raw`, `record`, `recordType`, `do'`, `\case`)
+## `\` (Lambda)
+
+**Syntax:** `(\ (arg1 arg2 ... argN) body)`
+
+**Haskell equivalent:** `\arg1 arg2 ... argN -> body`
+
+**Examples:**
+
+```
+(\ (x y) {x + y})
+-- TRANSPILES INTO:
+\x y -> x + y
+```
+
+## `if` (If-expression)
+
+**Syntax:** `(if condition ifTrue ifFalse)`
+
+**Haskell equivalent:** `if condition then ifTrue else ifFalse`
+
+**Examples:**
+
+```
+(if {"yes" == "yes"}
+  (putStrLn "Cool!")
+  (error "Impossible!"))
+-- TRANSPILES INTO:
+if "yes" == "yes"
+  then putStrLn "Cool!"
+  else error "Impossible!"
+```
+
+## `let` (Let-expression)
+
+**Syntax:**
+
+```
+(let ((pattern1 value1)
+      (pattern2 value2)
+      ...
+      (patternN valueN))
+  body)
+```
+
+**Haskell equivalent:**
+
+```hs
+let pattern1 = value1
+    pattern2 = value2
+    ...
+    patternN = valueN
+ in body
+```
+
+**Examples:**
+
+```
+(let (((Just x) (fromJust maybeResult))
+      (y {x + 1}))
+  (putStrLn (show y)))
+-- TRANSPILES INTO:
+let Just x = fromJust maybeResult
+    y = x + 1
+ in putStrLn (show y)
+```
+
+## TODO (`record`, `recordType`, `do'`, `\case`)
 
 # Metaprogramming
 
