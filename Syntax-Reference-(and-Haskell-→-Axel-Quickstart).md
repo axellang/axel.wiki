@@ -127,7 +127,7 @@ Any Haskell function can be called from Axel as expected. However, since Axel is
 
 **Notes:**
 
-This character literal syntax is borrowed from Lisps like Common Lisp and Racket. Axel can't use Haskell's character literal syntax because the quote character (`'`) is reserved for Axel's metaprogramming facilities (for example, `'a'` is interpreted in Axel as a quotation of a symbol named `a'`).
+This character literal syntax is borrowed from Lisps like Common Lisp and Racket. Axel can't use Haskell's character literal syntax because the quote character (`'`) is reserved for Axel's metaprogramming facilities (for example, `'a'` is interpreted in Axel as a quotation of a symbol named `a'`). While Clojure reduces the syntax overhead by only requiring the slash (e.g. `\x` instead of `#\x`), the `\` character is already used to construct lambdas.
 
 ## Integer Literals
 
