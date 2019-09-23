@@ -253,11 +253,29 @@ Whenever your type signature has an associated definition, use `def` instead of 
 
 ## `def` (Macro-Friendly Function Definition)
 
-**Syntax: TODO**
+**Syntax:** `(def name typeSignature ((clause1arg1 clause1arg2 ... clause1argN) body1) ((clause2arg1 clause2arg2 ... clause2argN) body2) ... ((clauseNarg1 clauseNarg2 ... clauseNargN) bodyN))`
 
-**Transpiles into: TODO**
+**Transpiles into:**
 
-**Examples: TODO**
+```hs
+name :: typeSignature
+name clause1arg1 clause1arg2 ... clause1argN = body1
+name clause2arg1 clause2arg2 ... clause2argN = body2
+...
+name clauseNarg1 clauseNarg2 ... clauseNargN = bodyN
+```
+
+**Examples:**
+
+```
+(def foo {(Maybe Int) -> Int}
+  ((Just x) x)
+  (Nothing 0))
+-- TRANSPILES INTO:
+foo :: Maybe Int -> Int
+foo (Just x) = x
+foo Nothing = 0
+```
 
 **Notes:**
 
@@ -364,7 +382,7 @@ newtype Id a = Id a
 
 Unlike in Haskell, the "right hand side" of the declaration doesn't need to contain the newtype name again (e.g. `EmailAddress` and `Id` are automatically added in the above transpilation examples).
 
-## TODO (`def`, `import`, `importq`, `pragma`, `module`, `type`)
+## TODO (`import`, `importq`, `pragma`, `module`, `type`)
 
 # Expression Special Forms
 
