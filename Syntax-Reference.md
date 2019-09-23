@@ -422,7 +422,57 @@ newtype Id a = Id a
 
 Unlike in Haskell, the "right hand side" of the declaration doesn't need to contain the newtype name again (e.g. `EmailAddress` and `Id` are automatically added in the above transpilation examples).
 
-## TODO (`import`, `importq`, `pragma`, `module`, `type`)
+## `type` (Type Synonym Definition)
+
+**Syntax:** `(type typeHead wrappedType)`
+
+**Transpiles into:** `type typeHead = wrappedType`
+
+**Examples:**
+
+```
+(type EmailAddress String)
+(type (Id a) a)
+-- TRANSPILES INTO:
+type EmailAddress = String
+type Id a = a
+```
+
+## `module` (Module Declaration)
+
+**Syntax:** `(module moduleIdentifier)`
+
+**Transpiles into:** `module moduleIdentifier where`
+
+**Examples:**
+
+```
+(module Foo.Bar)
+-- TRANSPILES INTO:
+module Foo.Bar where
+```
+
+**Notes:**
+
+Explicit export lists are not yet implemented, but we're working on it! Unlike in Haskell, Axel requires every module to have an explicit module declaration.
+
+## `pragma` (Compiler Pragma)
+
+**Syntax:** `(pragma "some pragma")`
+
+**Transpiles into: `{-# some pragma #-}`
+
+**Examples:**
+
+```
+(pragma "OPTIONS_GHC \"-fno-warn-incomplete-patterns\"")
+(pragma "LANGUAGE GADTs")
+-- TRANSPILES INTO:
+{-# OPTIONS_GHC "-fno-warn-incomplete-patterns" #-}
+{-# LANGUAGE GADTs #-}
+```
+
+## TODO (`import`, `importq`)
 
 # Expression Special Forms
 
