@@ -402,6 +402,26 @@ data Maybe a
   | Nothing
 ```
 
+## `recordType` (Record Type Constructor)
+
+**Syntax:** `(recordType (field1 type1) (field2 type2) ... (fieldN typeN))`
+
+**Haskell equivalent:** `{ field1 :: type1, field2 :: type2, ..., fieldN :: typeN }`
+
+**Examples:**
+
+```
+(data Foo
+  (Foo (recordType (foo Int)
+                   (bar String))))
+-- TRANSPILES INTO:
+data Foo = Foo { foo :: Int, bar :: String }
+```
+
+**Notes:**
+
+For `recordType`'s value-level equivalent, see `record`.
+
 ## `newtype` (Newtype Definition)
 
 **Syntax:** `(newtype name wrappedType)` OR `(newtype (name arg1 arg2 ... argN) wrappedType)`
@@ -454,7 +474,9 @@ module Foo.Bar where
 
 **Notes:**
 
-Explicit export lists are not yet implemented, but we're working on it! Unlike in Haskell, Axel requires every module to have an explicit module declaration.
+Explicit export lists are not yet implemented in Axel.
+
+Unlike in Haskell, Axel requires every module to have an explicit module declaration.
 
 ## `pragma` (Compiler Pragma)
 
@@ -614,7 +636,27 @@ let Just x = fromJust maybeResult
  in putStrLn (show y)
 ```
 
-## TODO (`record`, `recordType`, `do'`, `\case`)
+## `record` (Record Constructor)
+
+**Syntax:** `(record (field1 value1) (field2 value2) ... (fieldN valueN))`
+
+**Haskell equivalent:** `{ field1 = value1, field2 = value2, ..., fieldN = valueN }`
+
+**Examples:**
+
+```
+(Foo (record (foo 1) (bar "test")))
+-- TRANSPILES INTO:
+Foo { foo = 1, bar = "test" }
+```
+
+**Notes:**
+
+Haskell's record update syntax (e.g. `quux { foo = 1 }`) is not yet supported in Axel.
+
+For `record`'s type-level equivalent, see `recordType`.
+
+## TODO (`do'`, `\case`)
 
 # Metaprogramming
 
