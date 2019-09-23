@@ -72,7 +72,7 @@ putStrLn (<> "Hello, " "world!")
 
 Note that infix operators are also applied in prefix form by default, so `(+ 1)` transpiles into `((+) 1)` rather than `(+ 1)`.
 
-## `{...}` (Infix Function Application)
+## `{...}` (Infix Function Application) [Standard Library Macro]
 
 **Syntax:** `{arg1 function arg2}`
 
@@ -91,7 +91,9 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 **Notes:**
 
-`{a op b}` is converted by the parser into `(applyInfix a op b)`. `applyInfix` is a macro from the Axel standard library which transpiles its input into the form `(op a b)`. (This is a great example of macros extending the syntactic flexibility of the language! Admittedly, the `{...}` syntax is hardwired in for `applyInfix` since infix application is extremely common in Haskell programs.)
+`{a op b}` is converted by the parser into `(applyInfix a op b)`.
+
+`applyInfix` is a macro from the Axel standard library which transpiles its input into the form `(op a b)`.
 
 # Identifiers
 
@@ -656,7 +658,50 @@ Haskell's record update syntax (e.g. `quux { foo = 1 }`) is not yet supported in
 
 For `record`'s type-level equivalent, see `recordType`.
 
-## TODO (`do'`, `\case`)
+## `do'` (Do-notation) [Standard Library Macro]
+
+**Syntax:** `(do' clause1 clause2 ... clauseN)`, where each `clause` is `(<- pat val)`, `(let ((pat1 val1) (pat2 val2) ... (patN valN)))`, or `val`
+
+**Haskell equivalent:**
+
+```hs
+do clause1
+   clause2
+   ...
+   clauseN
+```
+
+where each `clause` is either:
+  - `pat <- val`
+  -  ```hs
+     let pat1 = val1
+         pat2 = val2
+         ...
+         patN = valN
+     ```
+  - `val`
+
+**Examples:**
+
+```
+(do' (<- input getLine)
+     (let ((reversed (reverse input))
+           (output (map toUpper reversed))))
+     (putStrLn output))
+-- TRANSPILES INTO:
+do input <- getLine
+   let reversed = reverse input
+       output = map toUpper reversed
+   putStrLn output
+```
+
+**Notes:**
+
+`do'` is a macro from the Axel standard library. (This is a great example of macros extending the syntactic flexibility of the language!)
+
+Support for clauses of the form `{pat <- val}` is in progress (https://github.com/axellang/axel/issues/19).
+
+## TODO (`\case`)
 
 # Metaprogramming
 
