@@ -482,10 +482,10 @@ Explicit export lists are not yet implemented, but we're working on it! Unlike i
 
 ```
 (import Foo all)
-(import Bar (foo bar (Bar baz)))
+(import Bar (foo bar (Bar baz quux)))
 -- TRANSPILED INTO:
 import Foo
-import Bar (foo, bar, Bar(baz))
+import Bar (foo, bar, Bar(baz, quux))
 ```
 
 **Notes:**
@@ -502,10 +502,10 @@ Axel doesn't currently support aliasing unqualified imports (e.g. `import Foo as
 
 ```
 (importq Foo Baz all)
-(importq Bar Quux (foo bar (Bar baz)))
+(importq Bar Quux (foo bar (Bar baz quux)))
 -- TRANSPILED INTO:
 import qualified Foo as Baz
-import qualified Bar as Quux (foo, bar, Bar(baz))
+import qualified Bar as Quux (foo, bar, Bar(baz, quux))
 ```
 
 **Notes:**
