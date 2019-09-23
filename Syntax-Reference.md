@@ -472,7 +472,45 @@ Explicit export lists are not yet implemented, but we're working on it! Unlike i
 {-# LANGUAGE GADTs #-}
 ```
 
-## TODO (`import`, `importq`)
+## `import` (Unqualified Import)
+
+**Syntax:** `(import moduleName all)` OR `(import moduleName (importItem1 importItem2 ... importItemN))`, where each `importItem` is either an identifier or `(containerType subitem1 subitem2 ... subitemN)`
+
+**Transpiled into:** `import moduleName` OR `import moduleName (importItem1, importItem2, ..., importItemN)`, where each `importItem` is either the identifier or `containerType(subitem1, subitem2, ..., subitemN)`
+
+**Examples:**
+
+```
+(import Foo all)
+(import Bar (foo bar (Bar baz)))
+-- TRANSPILED INTO:
+import Foo
+import Bar (foo, bar, Bar(baz))
+```
+
+**Notes:**
+
+Axel doesn't currently support aliasing unqualified imports (e.g. `import Foo as Bar`).
+
+## `importq` (Qualified Imports)
+
+**Syntax:** `(importq moduleName alias all)` OR `(importq moduleName alias (importItem1 importItem2 ... importItemN))`, where each `importItem` is either an identifier or `(containerType subitem1 subitem2 ... subitemN)`
+
+**Transpiled into:** `import qualified moduleName as alias` OR `import qualified moduleName as alias (importItem1, importItem2, ..., importItemN)`, where each `importItem` is either the identifier or `containerType(subitem1, subitem2, ..., subitemN)`
+
+**Examples:**
+
+```
+(importq Foo Baz all)
+(importq Bar Quux (foo bar (Bar baz)))
+-- TRANSPILED INTO:
+import qualified Foo as Baz
+import qualified Bar as Quux (foo, bar, Bar(baz))
+```
+
+**Notes:**
+
+Axel doesn't currently have an equivalent for the Haskell construction `import qualified Foo (...)` (i.e. there is an implicit `as Foo`).
 
 # Expression Special Forms
 
