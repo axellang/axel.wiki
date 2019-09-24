@@ -754,6 +754,8 @@ Wherever a function call is allowed, a macro name may be used instead of the fun
 
 When a macro is called, the collection of statements before the one that includes the macro call must remain valid on their own. (For an example, see the documentation for `def` and the rationale behind using it instead of `::` and `=`).
 
+Macros are expanded top-down.
+
 See `=macro` for more information.
 
 ## `'`, `quote` (Quote)
