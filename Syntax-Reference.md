@@ -4,7 +4,7 @@ Axel's semantics are very close to Haskell's – in fact, if you remove Axel's m
 
 *Axel's syntax is modeled off of the Lisp family of programming languages.* The main conceptual difference from Haskell is that Axel requires parentheses around all function calls. Fogr example, `foo $ bar (baz quux)` translates into Axel as `(foo (bar (baz quux)))`. This extends to statemgents as well (e.g. `foo a = a + 1` becomes `(= foo (a) (+ a 1))`). This may seem arbitrary and weird at first, but this style allows for incredible flexibility via [[macros|Introduction to Macros]]. Because Axel programs are represented by trees of nested parentheses, they are very easy to manipulate and reshape to your heart's content. (For an introduction to Axel's metaprogramming system, please see [[Introduction to Macros]].)
 
-Because all Axel programs are written in this parenthesized prefix notation, we need to translate Haskell's basic syntactic constructs (`let` blocks, `case` expressions, `import` statements, etc.) into this parenthesized style. Also, because Axel's syntax is much simpler than Haskell's, many more characters are allowed in identifier names. We'll cover all this below, so keep reading!
+Because all Axel programs are written in this parenthesized prefix notation, we need to translate Haskell's basic syntactic constructs (`let` blocks, `case` expressions, `import` statements, etc.) into this parenthesized style. Also, because Axel's syntax is much simpler than Haskell's, many more characters are allowed in identifier names. We'll cover all this and more below, so keep reading!
 
 # tl;dr (Haskell → Axel Examples)
 
