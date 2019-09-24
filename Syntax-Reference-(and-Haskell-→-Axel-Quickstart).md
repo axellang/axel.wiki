@@ -744,6 +744,8 @@ Support for clauses of the form `{pat <- val}` is in progress (https://github.co
 
 # Metaprogramming
 
+For a tutorial on how to use the below items in real-world programs, as well as more information as to how they work, please see [[Introduction to Macros]].
+
 ## Macro Call
 
 **Notes:**
