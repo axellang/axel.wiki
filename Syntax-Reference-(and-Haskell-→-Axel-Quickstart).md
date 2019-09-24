@@ -841,4 +841,20 @@ See the documentation for `` ` `` for more details.
 
 `Axel.Parse.AST` is implicitly imported into every Axel file, aliased to `AST`. See the Hackage documentation for `Axel.Parse.AST` for details on how to use what's imported under the `AST` namespace.
 
-## TODO (`importm`, `=macro`, `defmacro`, `syntaxQuote`)
+## `importm` (Macro Import)
+
+**Syntax:** `(importm moduleIdentifier (macro1 macro2 ... macroN))`
+
+**Examples:**
+
+```hs
+(importm moduleIdentifier (macroFoo macroBar))
+-- TRANSPILES INTO:
+<moduleIdentifier.macroFoo and moduleIdentifier.macroBar are now in-scope>
+```
+
+**Notes:**
+
+Macros cannot be imported with the traditional `import` syntax, so `importm` is a special form provided for this purpose. All macros are (currently) exported by default from their defining modules.
+
+## TODO (`=macro`, `defmacro`, `syntaxQuote`)
