@@ -95,7 +95,7 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 `applyInfix` is a macro from the Axel Prelude which transpiles its input into the form `(op a b)`.
 
-# Identifiers
+## Identifiers
 
 **Notes:**
 
