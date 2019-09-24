@@ -6,6 +6,8 @@ Axel is very similar to Haskell! If you ignore Axel's metaprogramming facilities
 
 However, Axel and its Lisp-inspired syntax really shines when you take advantage of [[macros|Introduction to Macros]]. Now, you can easily extend your programs' syntax in ways that would otherwise require Template Haskell or compiler extensions! For example, it's trivial to implement GHC's `LambdaCase` extension as a macro (see [[Introduction to Macros]] for a guided tutorial on how to do so). Even Axel's version of `do`-notation is a macro from the Axel Prelude; no hardwired syntax necessary!
 
+Template Haskell has several major problems (e.g. it is notoriously unstable between GHC releases, according to the [2017 State of Haskell](http://taylor.fausak.me/2017/11/15/2017-state-of-haskell-survey-results/#question-17)), and PureScript doesn't have a macro-like system in the first place. Axel aims to resolve these issues by providing an easy-to-use metaprogramming system on top of 
+
 Or, maybe the Haskell ecosystem isn't your cup of tea. Have no fear! We're currently working on adding [PureScript](purescript.org) and [Eta](eta-lang.org) backends for Axel, so you'll be able to take advantage of the JavaScript or Java ecosystem from Axel.
 
 ## ... Another Lisp?
