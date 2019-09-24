@@ -6,4 +6,6 @@ Axel is very similar to Haskell! If you ignore Axel's metaprogramming facilities
 
 However, Axel and its Lisp-inspired syntax really shines when you take advantage of [[macros|Introduction to Macros]]. Now, you can easily extend your programs' syntax in ways that would otherwise require Template Haskell or compiler extensions! For example, it's trivial to implement GHC's `LambdaCase` extension as a macro (see [[Introduction to Macros]] for a guided tutorial on how to do so). Even Axel's version of `do`-notation is a macro from the Axel Prelude; no hardwired syntax necessary!
 
-# ... Instead of Another Lisp?
+## ... Instead of Another Lisp?
+
+### TODO
