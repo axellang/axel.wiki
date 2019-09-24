@@ -8,9 +8,10 @@ For an example of the power that macros provide us with, let's try to implement 
 
 ## Installing Axel
 
-First, we should install Axel. Install the Haskell Tool Stack from the [Stack homepage](haskellstack.org), and then run `stack install axel`.
+First, we should install Axel. Install Cabal (a Haskell package manager) via its [instructions](https://www.haskell.org/cabal/index.html#install-upgrade) [Stack homepage](haskellstack.org). Then, run `cabal install axel`.
 
 ## Quoting
+
 _NOTE In the following examples, it is assumed that we have imported `Axel.Parse.AST` as `AST`. This can be done in Axel by including `(importq Axel.Parse.AST AST all)` in the import section of your Axel file._
 
 First, for a brief introduction to Axel's metaprogramming abilities. Let's use the following Axel expression as our example:
