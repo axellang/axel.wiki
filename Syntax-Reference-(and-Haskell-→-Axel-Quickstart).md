@@ -267,20 +267,20 @@ Whenever your type signature has an associated definition, use `def` instead of 
 **Syntax:**
 ```
 (def name typeSignature
-  ((clause1arg1 clause1arg2 ... clause1argN) body1)
-  ((clause2arg1 clause2arg2 ... clause2argN) body2)
+  ((clause1arg1 clause1arg2 ... clause1argN) body1 optionalWhereBindings1)
+  ((clause2arg1 clause2arg2 ... clause2argN) body2 optionalWhereBindings2)
   ...
-  ((clauseNarg1 clauseNarg2 ... clauseNargN) bodyN))
+  ((clauseNarg1 clauseNarg2 ... clauseNargN) bodyN optionalWhereBindingsN))
 ```
 
 **Haskell equivalent:**
 
 ```hs
 name :: typeSignature
-name clause1arg1 clause1arg2 ... clause1argN = body1
-name clause2arg1 clause2arg2 ... clause2argN = body2
+name clause1arg1 clause1arg2 ... clause1argN = body1 where optionalWhereBindings1
+name clause2arg1 clause2arg2 ... clause2argN = body2 where optionalWhereBindings2
 ...
-name clauseNarg1 clauseNarg2 ... clauseNargN = bodyN
+name clauseNarg1 clauseNarg2 ... clauseNargN = bodyN where optionalWhereBindingsN
 ```
 
 **Examples:**
@@ -752,6 +752,8 @@ For a tutorial on how to use the below items in real-world programs, as well as 
 
 Wherever a function call is allowed, a macro name may be used instead of the function. In this case, the macro will be called at compile-time, with its arguments being the Abstract Syntax Tree (AST) representations of the Axel forms that were passed to it.
 
+When a macro is called, the collection of statements before the one that includes the macro call must remain valid on their own. (For an example, see the documentation for `def` and the rationale behind using it instead of `::` and `=`).
+
 See `=macro` for more information.
 
 ## `'` (Quote)
@@ -859,4 +861,14 @@ Macros cannot be imported with the traditional `import` syntax, so `importm` is 
 
 Axel automatically imports all macros (and functions) from the Axel Prelude, so imports of the form `(importm Axel (...))` are likely redundant.
 
-## TODO (`=macro`, `defmacro`, `syntaxQuote`)
+## `=macro` (Macro Definition)
+
+**Syntax:** `(=macro name ([arg1 arg2 ... argN]) body optionalWhereBindings)`
+
+**Notes:**
+
+Macros are currently provided a single array as their only argument.
+
+For the `=macro` equivalent to `def`, see `defmacro`. Prefer `=macro` only for very lightweight macro definitions.
+
+## TODO (`defmacro`, `syntaxQuote`)
