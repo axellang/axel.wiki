@@ -817,7 +817,7 @@ foo
 Quasiquotation is the same as quotation, except:
 
   - Whenever `~form` is encountered, the value of `form` will be used instead of its AST representation
-  - Whenever `(... ~@form ...)` is encountered, the elements inside `form` (which must be either a list or an s-expression) are inserted directly into the containing form
+  - Whenever `(... ~@form ...)` is encountered, the elements inside `form` (which must be either a list or a quoted s-expression) are inserted directly into the containing form
 
 For documentation on the AST data structures themselves and how to manipulate them, see the Hackage documentation for `Axel.Parse.AST`.
 
@@ -845,7 +845,7 @@ See the documentation for `` ` `` for more details.
 
 `~@form` and `(unquoteSplicing form)` are equivalent.
 
-The use of `(... ~@form ...)` is only valid when inside an s-expression (which is part of a form passed to `` ` ``), and when `form` evaluates to either a list or an s-expression. It instructs the quasiquote expander to refrain from quoting `form`, and instead insert the values of `form`'s elements literally into the result of its containing s-expression.
+The use of `(... ~@form ...)` is only valid when inside an s-expression (which is part of a form passed to `` ` ``), and when `form` evaluates to either a list or a quoted s-expression. It instructs the quasiquote expander to refrain from quoting `form`, and instead insert the values of `form`'s elements literally into the result of its containing s-expression.
 
 See the documentation for `` ` `` for more details.
 
