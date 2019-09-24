@@ -752,6 +752,8 @@ For a tutorial on how to use the below items in real-world programs, as well as 
 
 Wherever a function call is allowed, a macro name may be used instead of the function. In this case, the macro will be called at compile-time, with its arguments being the Abstract Syntax Tree (AST) representations of the Axel forms that were passed to it.
 
+See `=macro` for more information.
+
 ## `'` (Quotation)
 
 **Syntax:** `'form`
