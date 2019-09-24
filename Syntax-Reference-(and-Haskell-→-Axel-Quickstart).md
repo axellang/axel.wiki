@@ -72,7 +72,7 @@ putStrLn (<> "Hello, " "world!")
 
 Note that infix operators are also applied in prefix form by default, so `(+ 1)` transpiles into `((+) 1)` rather than `(+ 1)`.
 
-## `{...}` (Infix Function Application) [Standard Library Macro]
+## `{...}` (Infix Function Application) [Prelude Macro]
 
 **Syntax:** `{arg1 function arg2}`
 
@@ -93,7 +93,7 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 `{a op b}` is converted by the parser into `(applyInfix a op b)`.
 
-`applyInfix` is a macro from the Axel standard library which transpiles its input into the form `(op a b)`.
+`applyInfix` is a macro from the Axel Prelude which transpiles its input into the form `(op a b)`.
 
 # Identifiers
 
@@ -299,7 +299,7 @@ foo Nothing = 0
 
 Because top-level statements are only allowed to rely on those before them in the presence of macros, type signatures should come *after* function definitions if those function definitions contain calls to macros. Otherwise, if the type signature came before, the environment available to the macro definition would contain a type signature with no associated definition (since the definition is still being compiled!).
 
-However, placing type signatures after function definitions is non-standard Haskell (and thus Axel) style, and so the `def` macro from the standard library handles type signature placement for us – while still keeping our function definitions Haskell-like.
+However, placing type signatures after function definitions is non-standard Haskell (and thus Axel) style, and so the `def` macro from the Axel Prelude handles type signature placement for us – while still keeping our function definitions Haskell-like.
 
 ## `class` (Typeclass Definition)
 
@@ -586,7 +586,7 @@ case Just 1 of
 \x y -> x + y
 ```
 
-## `\case` (Lambda Case Expression) [Standard Library Macro]
+## `\case` (Lambda Case Expression) [Prelude Macro]
 
 **Syntax:**
 
@@ -625,7 +625,7 @@ case Just 1 of
 
 `\case` is the Axel equivalent of the the `LambdaCase` GHC extension.
 
-`\case` is a macro from the Axel standard library. (This is a great example of macros extending the syntactic flexibility of the language! In Haskell, a compiler extension was required to implement such functionality, whereas it becomes a very simple macro in Axel.)
+`\case` is a macro from the Axel Prelude. (This is a great example of macros extending the syntactic flexibility of the language! In Haskell, a compiler extension was required to implement such functionality, whereas it becomes a very simple macro in Axel.)
 
 ## `if` (If-expression)
 
@@ -699,7 +699,7 @@ Haskell's record update syntax (e.g. `quux { foo = 1 }`) is not yet supported in
 
 For `record`'s type-level equivalent, see `recordType`.
 
-## `do'` (Do-notation) [Standard Library Macro]
+## `do'` (Do-notation) [Prelude Macro]
 
 **Syntax:** `(do' clause1 clause2 ... clauseN)`, where each `clause` is `(<- pat val)`, `(let ((pat1 val1) (pat2 val2) ... (patN valN)))`, or `val`
 
@@ -738,7 +738,7 @@ do input <- getLine
 
 **Notes:**
 
-`do'` is a macro from the Axel standard library. (This is a great example of macros extending the syntactic flexibility of the language!)
+`do'` is a macro from the Axel Prelude. (This is a great example of macros extending the syntactic flexibility of the language!)
 
 Support for clauses of the form `{pat <- val}` is in progress (https://github.com/axellang/axel/issues/19).
 
@@ -856,5 +856,7 @@ See the documentation for `` ` `` for more details.
 **Notes:**
 
 Macros cannot be imported with the traditional `import` syntax, so `importm` is a special form provided for this purpose. All macros are (currently) exported by default from their defining modules.
+
+Axel automatically imports all macros (and functions) from the Axel Prelude, so imports of the form `(importm Axel (...))` are likely redundant.
 
 ## TODO (`=macro`, `defmacro`, `syntaxQuote`)
