@@ -95,7 +95,7 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 **Notes:**
 
-Identifiers (e.g. function names) can contain any character other than `(`, `)`, `{`, `}`, `[`, and `]`, and they must not start with `'`, `` ` ``, or `~`.
+Identifiers (e.g. function names) can contain any character other than `(`, `)`, `{`, `}`, `[`, `]`, and `"` and they must not start with `'`, `` ` ``, or `~`.
 
 Examples of valid Axel identifiers are `fooBar`, `a->b`, `<+>`, and `isn't`. However, `'foo` and `~bar` (for example) would both be considered invalid identifiers.
 
