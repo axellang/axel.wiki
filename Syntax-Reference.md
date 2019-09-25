@@ -790,7 +790,7 @@ The metadata included in the AST data structures tells Axel where the expression
 
 *For an alternative to `'` that can be used in pattern-matching, see the documentation for `syntaxQuote`.*
 
-For documentation on the AST data structures themselves and how to manipulate them, see the Hackage documentation for `Axel.Parse.AST`.
+~For documentation on the AST data structures themselves and how to manipulate them, see the Hackage documentation for `Axel.Parse.AST`~ (this is currently prevented by https://github.com/haskell/haddock/issues/900).
 
 ## `` ` ``, `quasiquote` (Quasiquote)
 
