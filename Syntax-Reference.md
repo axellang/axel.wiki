@@ -156,7 +156,7 @@ This is the same as in Haskell.
 **Examples:**
 
 ```
-(:: main (IO Unit))
+(:: main (() (IO Unit)))
 (= main () (pure unit))
 -- TRANSPILES INTO:
 main :: IO ()
@@ -196,7 +196,7 @@ The use of the `[...]` literal syntax is preferred (the `list` special form is p
 **Examples:**
 
 ```
-(:: foo (List Int))
+(:: foo (() (List Int)))
 -- TRANSPILES INTO:
 foo :: [Int]
 ```
@@ -233,7 +233,7 @@ functionName arg1 arg2 ... argN = functionBody
 **Examples:**
 ```
 (= foo (message) (go message)
-  (:: go (-> String (IO Unit)))
+  (:: go (() (-> String (IO Unit))))
   (= go () putStrLn))
 -- TRANSPILES INTO:
 foo message = go message
@@ -248,16 +248,16 @@ Whenever your definition has an associated type signature, use `def` instead of 
 
 ## `::` (Type Signature)
 
-**Syntax:** `(:: functionName functionType)`
+**Syntax:** `(:: functionName functionConstraints functionType)`
 
-**Haskell equivalent:** `functionName :: functionType`
+**Haskell equivalent:** `functionName :: functionConstraints => functionType`
 
 **Examples:**
 
 ```
-(:: foo Int)
+(:: foo () Int)
 -- TRANSPILES INTO:
-foo :: Int
+foo :: () => Int
 ```
 
 **Notes:**
@@ -268,7 +268,7 @@ Whenever your type signature has an associated definition, use `def` instead of 
 
 **Syntax:**
 ```
-(def name typeSignature
+(def name (constraints type)
   ((clause1arg1 clause1arg2 ... clause1argN) body1 optionalWhereBindings1)
   ((clause2arg1 clause2arg2 ... clause2argN) body2 optionalWhereBindings2)
   ...
@@ -278,7 +278,7 @@ Whenever your type signature has an associated definition, use `def` instead of 
 **Haskell equivalent:**
 
 ```hs
-name :: typeSignature
+name :: constraints => type
 name clause1arg1 clause1arg2 ... clause1argN = body1 where optionalWhereBindings1
 name clause2arg1 clause2arg2 ... clause2argN = body2 where optionalWhereBindings2
 ...
@@ -288,7 +288,7 @@ name clauseNarg1 clauseNarg2 ... clauseNargN = bodyN where optionalWhereBindings
 **Examples:**
 
 ```
-(def foo {(Maybe Int) -> Int}
+(def foo (() {(Maybe Int) -> Int})
   ((Just x) x)
   (Nothing 0))
 -- TRANSPILES INTO:
@@ -329,10 +329,10 @@ class (constraint1, constraint2, ..., constraintN) => classHead where
 
 ```
 (class ((Eq a)) (Foo a)
-  (:: foo {a -> {a -> Bool}})
+  (:: foo (() {a -> {a -> Bool}}))
   (= foo () ==)
 
-  (:: bar {b -> b})
+  (:: bar (() {b -> b}))
   (= bar (x) x))
 -- TRANSPILES INTO:
 class (Eq a) => Foo a where
@@ -926,7 +926,7 @@ For the `=macro` equivalent to `def`, see `defmacro`. Prefer `=macro` only for v
            (pure
             (snoc (map (\ (x) `(= ~name ~@x))
                        cases)
-                  `(:: ~name ~typeSig)))))
+                  `(:: ~name ~@typeSig)))))
 -- TRANSPILES INTO:
 <The `def` macro described in this reference>
 ```
