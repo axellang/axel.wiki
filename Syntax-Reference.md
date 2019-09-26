@@ -129,7 +129,13 @@ This character literal syntax is borrowed from Lisps like Common Lisp and Racket
 
 **Notes:**
 
-This is the same as in Haskell. Support for floats, etc. are in progress.
+This is the same as in Haskell.
+
+## Float Literals
+
+**Notes:**
+
+This is the same as in Haskell.
 
 ## `"..."` (String Literals)
 
