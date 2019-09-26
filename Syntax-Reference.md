@@ -764,6 +764,7 @@ See `=macro` for more information.
 
 ```
 '1
+'-123.45
 '#\a
 '"test"
 'foo
@@ -771,6 +772,7 @@ See `=macro` for more information.
 ''a
 -- TRANSPILES INTO:
 AST.LiteralInt <metadata> 1
+AST.LiteralFloat <metadata> (-123.45)
 AST.LiteralChar <metadata> 'a'
 AST.LiteralString <metadata> "test"
 AST.Symbol <metadata> "foo"
