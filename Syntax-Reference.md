@@ -244,7 +244,7 @@ foo message = go message
 
 **Notes:**
 
-Whenever your definition has an associated type signature, use `def` instead of `=`. (The documentation for `def` contains a more detailed discussion.) However, for function definitions that aren't top-level statements (e.g. `where` bindings), `=` can be useful as a lightweight alternative to `def`.
+If your function has 1) an explicit type signature and 2) multiple cases, `def` can be useful to reduce redundancy.
 
 ## `::` (Type Signature)
 
@@ -262,9 +262,9 @@ foo :: () => Int
 
 **Notes:**
 
-Whenever your type signature has an associated definition, use `def` instead of `::` and `=`. (The documentation for `def` contains a more detailed discussion.)
+If your function has 1) an explicit type signature and 2) multiple cases, `def` can be useful to reduce redundancy.
 
-## `def` (Macro-Friendly Function Definition) [Prelude Macro]
+## `def` (Multi-Case Function Definition) [Prelude Macro]
 
 **Syntax:**
 ```
@@ -299,9 +299,7 @@ foo Nothing = 0
 
 **Notes:**
 
-Because top-level statements are only allowed to rely on those before them in the presence of macros, type signatures should come *after* function definitions if those function definitions contain calls to macros. Otherwise, if the type signature came before, the environment available to the macro definition would contain a type signature with no associated definition (since the definition is still being compiled!).
-
-However, placing type signatures after function definitions is non-standard Haskell (and thus Axel) style, and so the `def` macro from the Axel Prelude handles type signature placement for us – while still keeping our function definitions Haskell-like.
+`def` helps reduce redundancy when a function is defined with multiple cases.
 
 ## `class` (Typeclass Definition)
 
