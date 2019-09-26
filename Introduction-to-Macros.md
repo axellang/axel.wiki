@@ -69,7 +69,7 @@ Let's define a function, `backwards`, to reverse whatever Axel expression we pas
 (def backwards (-> AST.Expression AST.Expression)) -- It will take an Axel expression and return an Axel expression
 ```
 
-Now, an Axel `Expression` can be one of several cases: `LiteralChar <metadata> Char`, `LiteralInt <metadata> Int`, `LiteralString <metadata> String`, `SExpression <metadata> [Expression]`, or `Symbol <metadata> String`. The only thing we can reverse here is an `SExpression`, so let's return the input unchanged for all other cases.
+Now, an Axel `Expression` can be one of several cases: `LiteralChar <metadata> Char`, `LiteralFloat <metadata> Float`, `LiteralInt <metadata> Int`, `LiteralString <metadata> String`, `SExpression <metadata> [Expression]`, or `Symbol <metadata> String`. The only thing we can reverse here is an `SExpression`, so let's return the input unchanged for all other cases.
 
 ``` lisp
  ((AST.LiteralChar _ _) expression)
