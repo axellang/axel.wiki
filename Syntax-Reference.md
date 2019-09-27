@@ -95,11 +95,11 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 **Notes:**
 
-Identifiers (e.g. function names) can contain any character other than `(`, `)`, `{`, `}`, `[`, `]`, and `"` and they must not start with `'`, `` ` ``, or `~`.
+Identifiers (e.g. function names) can contain any character other than `(`, `)`, `{`, `}`, `[`, `]`, and `"` and they must not start with `'`, `` ` ``, or `~`. Names are qualified with `.`, e.g. `Data.Maybe.fromJust`.
 
 Examples of valid Axel identifiers are `fooBar`, `a->b`, `<+>`, and `isn't`. However, `'foo` and `~bar` (for example) would both be considered invalid identifiers.
 
-Any Haskell function can be called from Axel as expected. However, since Axel is less restrictive than Haskell in this regard, an Axel identifier (e.g. `a->b`) might not be valid in Haskell. Thus, we only recommend calling an Axel function from Haskell code if its name is valid in both languages, since Axel has to specially escape characters that Haskell disallows. Currently, the way in which it does so should be considered an implementation detail; thus, escaped function names may change without notice between Axel versions.
+Any Haskell function, typeclass, etc. can be used in Axel as expected. However, since Axel is less restrictive than Haskell in this regard, an Axel identifier (e.g. `a->b`) might not be valid in Haskell. Thus, we only recommend using an Axel function, typeclass, etc. in Haskell code if its name is valid in both languages, since Axel has to specially escape characters that Haskell disallows. Currently, the way in which it does so should be considered an implementation detail; thus, escaped function names may change without notice between Axel versions.
 
 # Literals
 
