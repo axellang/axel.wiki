@@ -201,15 +201,15 @@ We want to fill in `undefined` with an Axel form that looks like `\ (<some ident
                                             (AST.SExpression Nothing ['case undefined undefined])])]))
 ```
 
-Now, we need to somehow get an unused identifier that we can use as the variable in our lambda. Luckily, Axel provides the `gensym` helper function, which is designed just for this! Because `gensym` runs in the `IO` monad (`gensym` is of type `IO Expression` because the `Symbol` it creates must be unique), our code will as well.
+Now, we need to somehow get an unused identifier that we can use as the variable in our lambda. Luckily, Axel provides the `gensym` helper function, which is designed just for this! Because `gensym` runs in the `IO` monad (`gensym` is of type `IO Expression` because the `Symbol` it creates must be unique), our code will as well. `gensym` is automatically imported for us by Axel.
 
-Here, we see the `do'` macro in action, which replicates the main use-cases of Haskell's `do`-notation.
+Here, we see the `do` macro in action, which replicates the main use-cases of Haskell's `do`-notation.
 
 ``` lisp
 (defmacro \case
   (cases
-    (do'
-     (<- identifier AST.gensym)
+    (do
+     (<- identifier gensym)
      (return [(AST.SExpression Nothing ['\
                                         (AST.SExpression Nothing [identifier])
                                         (AST.SExpression Nothing ['case identifier undefined])])])))
@@ -221,8 +221,8 @@ The `cases` parameter of our macro is a list of `Expression`s that we want to sp
 ``` lisp
 (defmacro \case
   (cases
-    (do'
-     (<- identifier AST.gensym)
+    (do
+     (<- identifier gensym)
      (return [(AST.SExpression Nothing ['\
                                         (AST.SExpression Nothing [identifier])
                                         (AST.SExpression Nothing (: 'case (: identifier cases)))])]))))
@@ -265,8 +265,8 @@ Now, we have all the building blocks we need to clean up our macro definition fr
 ``` lisp
 (defmacro \case
   (cases
-    (do'
-     (<- identifier AST.gensym)
+    (do
+     (<- identifier gensym)
      (return [(AST.SExpression Nothing ['\
                                         (AST.SExpression Nothing [identifier])
                                         (AST.SExpression Nothing (: 'case (: identifier cases)))])]))))
@@ -277,7 +277,7 @@ And here's a version which uses `quasiquote`, `unquote`, and `unquoteSplicing`:
 ``` lisp
 (defmacro \case
     (cases
-     (do' (<- identifier AST.gensym)
+     (do (<- identifier gensym)
      (return [`(\ (~identifier) (case ~identifier ~@cases))])))
 ```
 
