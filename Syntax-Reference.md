@@ -95,7 +95,9 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 **Notes:**
 
-Identifiers (e.g. function names) can contain any character other than `(`, `)`, `{`, `}`, `[`, `]`, and `"` and they must not start with `'`, `` ` ``, or `~`. Names are qualified with `.`, e.g. `Data.Maybe.fromJust`.
+Value-level identifiers (e.g. function names, macro names, argument names) can contain any character other than `(`, `)`, `{`, `}`, `[`, `]`, and `"` and they must not start with `'`, `` ` ``, or `~`. Names are qualified with `.`, e.g. `Data.Maybe.fromJust`.
+
+Type-level identifiers (e.g. type names, type class names) have one additional restriction: If they would not be infix operators in Haskell, they cannot start with a non-alphanumeric character. For example, `~>`, `Foo`, and `Bar->Int` are valid Axel type names; however, `-Foo` and `>Bar` are not. **NOTE:** This restriction is obviously not ideal, and progress on removing it is being tracked in [#72](https://github.com/axellang/axel/issues/72).
 
 Examples of valid Axel identifiers are `fooBar`, `a->b`, `<+>`, and `isn't`. However, `'foo` and `~bar` (for example) would both be considered invalid identifiers.
 
