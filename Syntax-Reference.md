@@ -928,7 +928,7 @@ For the `=macro` equivalent to `def`, see `defmacro`. Prefer `=macro` only for v
 (defmacro def
     ({name : {typeSig : cases}}
            (pure
-            (snoc (map (\ (x) `(= ~name ~@x))
+            (snoc (map (\ ({args : xs}) `(= (~name ~@args) ~@xs))
                        cases)
                   `(:: ~name ~@typeSig)))))
 -- TRANSPILES INTO:
