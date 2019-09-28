@@ -629,7 +629,7 @@ case Just 1 of
 
 `\case` is a macro from the Axel Prelude. (This is a great example of macros extending the syntactic flexibility of the language! In Haskell, a compiler extension was required to implement such functionality, whereas it becomes a very simple macro in Axel.)
 
-## `if` (If-expression)
+## `if` (If-expression) [Prelude Function]
 
 **Syntax:** `(if condition ifTrue ifFalse)`
 
@@ -646,6 +646,10 @@ if "yes" == "yes"
   then putStrLn "Cool!"
   else error "Impossible!"
 ```
+
+**Notes:**
+
+Because Haskell is lazy, `if` is actually implemented as a function (no macros required)!
 
 ## `let` (Let-expression)
 
