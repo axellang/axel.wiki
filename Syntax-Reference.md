@@ -158,7 +158,7 @@ This is the same as in Haskell.
 **Examples:**
 
 ```
-(:: main (() (IO Unit)))
+(:: main () (IO Unit))
 (= main () (pure unit))
 -- TRANSPILES INTO:
 main :: IO ()
@@ -198,7 +198,7 @@ The use of the `[...]` literal syntax is preferred (the `list` special form is p
 **Examples:**
 
 ```
-(:: foo (() (List Int)))
+(:: foo () (List Int))
 -- TRANSPILES INTO:
 foo :: [Int]
 ```
@@ -214,7 +214,7 @@ foo :: [Int]
 **Syntax:**
 
 ```
-(= functionName (arg1 arg2 ... argN)
+(= functionHeadSpecifier
   functionBody
   optionalWhereBinding1
   optionalWhereBinding2
@@ -224,7 +224,7 @@ foo :: [Int]
 
 **Haskell equivalent:**
 ```hs
-functionName arg1 arg2 ... argN = functionBody
+functionHeadSpecifier = functionBody
   where
     optionalWhereBinding1
     optionalWhereBinding2
@@ -234,9 +234,9 @@ functionName arg1 arg2 ... argN = functionBody
 
 **Examples:**
 ```
-(= foo (message) (go message)
-  (:: go (() (-> String (IO Unit))))
-  (= go () putStrLn))
+(= (foo message) (go message)
+  (:: go () (-> String (IO Unit)))
+  (= go putStrLn))
 -- TRANSPILES INTO:
 foo message = go message
   where
@@ -329,10 +329,10 @@ class (constraint1, constraint2, ..., constraintN) => classHead where
 
 ```
 (class ((Eq a)) (Foo a)
-  (:: foo (() {a -> {a -> Bool}}))
+  (:: foo () {a -> {a -> Bool}})
   (= foo () ==)
 
-  (:: bar (() {b -> b}))
+  (:: bar () {b -> b})
   (= bar (x) x))
 -- TRANSPILES INTO:
 class (Eq a) => Foo a where
