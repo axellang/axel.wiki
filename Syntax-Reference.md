@@ -36,7 +36,7 @@ Axel's single-line comment syntax is the same as Haskell's (there is not yet any
 
 ```
 (raw "foo :: Foo")
-(= foo [] (bar (raw "@Baz"))) -- Transpiles into: foo = bar @Baz
+(= foo (bar (raw "@Baz"))) -- Transpiles into: foo = bar @Baz
 -- TRANSPILES INTO
 foo :: Foo
 foo = bar @Baz
@@ -158,8 +158,8 @@ This is the same as in Haskell.
 **Examples:**
 
 ```
-(:: main () (IO Unit))
-(= main () (pure unit))
+(:: main [] (IO Unit))
+(= main (pure unit))
 -- TRANSPILES INTO:
 main :: IO ()
 main = pure ()
@@ -369,11 +369,11 @@ instance (constraint1, constraint2, ..., constraintN) => instanceHead where
 
 ```
 (instance [(Eq a)] (Foo a)
-  (= foo (_ _) True)
-  (= bar (x) x))
+  (= (foo _ _) True)
+  (= (bar x) x))
 -- TRANSPILES INTO:
 instance (Eq a) => Foo a where
-  foo = (==)
+  foo _ _ = True
   bar x = x
 ```
 
@@ -799,7 +799,7 @@ AST.SExpression <metadata> [AST.Symbol <metadata> "quote", <quoted metadata>, AS
 
 The metadata included in the AST data structures tells Axel where the expressions in question were originally located (i.e. file name, line, and column).
 
-*Due to the inclusion of source metadata, it's not safe to use a quoted expression in a pattern-match. For example, `(= foo ('symbol) body)` is virtually guaranteed to never be called, since the `Eq` instance for `AST.Expression` will take the source position of the quoted `symbol` into consideration, which will not match the source position of whatever argument is passed into `foo` (even if the symbol in question is named "symbol").*
+*Due to the inclusion of source metadata, it's not safe to use a quoted expression in a pattern-match. For example, `(= (foo 'symbol) body)` is virtually guaranteed to never be matched, since the `Eq` instance for `AST.Expression` will take the source position of the quoted `symbol` into consideration, which will not match the source position of whatever argument is passed into `foo` (even if the symbol in question is named "symbol").*
 
 *For an alternative to `'` that can be used in pattern-matching, see the documentation for `syntaxQuote`.*
 
@@ -962,6 +962,6 @@ Use `defmacro` instead of `=macro` where e.g. you'd otherwise need to include mu
 
 **Notes:**
 
-`syntaxQuote` is a variation of `quote` that is safe for use in pattern-matches. It replaces what would normally be the source metadata of the quoted form with `_`, such that you can say e.g. `(= foo ((syntaxQuote symbol)) body)` and match on `(foo 'symbol)` (whereas `(= foo ('symbol) body)` would actually not be called in this case). See the documentation for `quote` for more detail.
+`syntaxQuote` is a variation of `quote` that is safe for use in pattern-matches. It replaces what would normally be the source metadata of the quoted form with `_`, such that you can say e.g. `(= (foo (syntaxQuote symbol)) body)` and match on `(foo 'symbol)` (whereas `(= (foo 'symbol) body)` would actually not be called in this case). See the documentation for `quote` for more detail.
 
 `syntaxQuote` doesn't currently have special syntax like `quote` does.
