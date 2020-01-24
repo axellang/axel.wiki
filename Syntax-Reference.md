@@ -2,7 +2,7 @@
 
 Axel's semantics are very close to Haskell's – in fact, if you remove Axel's metaprogramming capabilities, you can think of Axel as just an alternate syntax for Haskell. In this article, we'll cover these syntactic differences.
 
-*Axel's syntax is modeled off of the Lisp family of programming languages.* The main conceptual difference from Haskell is that Axel requires parentheses around all function calls. Fogr example, `foo $ bar (baz quux)` translates into Axel as `(foo (bar (baz quux)))`. This extends to statemgents as well (e.g. `foo a = a + 1` becomes `(= foo (a) (+ a 1))`). This may seem arbitrary and weird at first, but this style allows for incredible flexibility via [[macros|Introduction to Macros]]. Because Axel programs are represented by trees of nested parentheses, they are very easy to manipulate and reshape to your heart's content. (For an introduction to Axel's metaprogramming system, please see [[Introduction to Macros]].)
+*Axel's syntax is modeled off of the Lisp family of programming languages.* The main conceptual difference from Haskell is that Axel requires parentheses around all function calls. For example, `foo $ bar (baz quux)` translates into Axel as `(foo (bar (baz quux)))`. This extends to statements as well (e.g. `foo a = a + 1` becomes `(= (foo a) (+ a 1))`). This may seem arbitrary and weird at first, but this style allows for incredible flexibility via [[macros|Introduction to Macros]]. Because Axel programs are represented by trees of nested parentheses, they are very easy to manipulate and reshape to your heart's content. (For an introduction to Axel's metaprogramming system, please see [[Introduction to Macros]].)
 
 Because all Axel programs are written in this parenthesized prefix notation, we need to translate Haskell's basic syntactic constructs (`let` blocks, `case` expressions, `import` statements, etc.) into this parenthesized style. Also, because Axel's syntax is much simpler than Haskell's, many more characters are allowed in identifier names. We'll cover all this and more below, so keep reading!
 
@@ -36,7 +36,7 @@ Axel's single-line comment syntax is the same as Haskell's (there is not yet any
 
 ```
 (raw "foo :: Foo")
-(= foo () (bar (raw "@Baz"))) -- Transpiles into: foo = bar @Baz
+(= foo [] (bar (raw "@Baz"))) -- Transpiles into: foo = bar @Baz
 -- TRANSPILES INTO
 foo :: Foo
 foo = bar @Baz
@@ -78,7 +78,7 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 ```
 {1 + 2}
 {'a' elem "abc"}
-{'a' (\ (x y) (elem x y)) "abc"}
+{'a' (\ [x y] (elem x y)) "abc"}
 -- TRANSPILES INTO:
 1 + 2
 'a' `elem` "abc"
@@ -198,7 +198,7 @@ The use of the `[...]` literal syntax is preferred (the `list` special form is p
 **Examples:**
 
 ```
-(:: foo () (List Int))
+(:: foo [] (List Int))
 -- TRANSPILES INTO:
 foo :: [Int]
 ```
@@ -235,7 +235,7 @@ functionHeadSpecifier = functionBody
 **Examples:**
 ```
 (= (foo message) (go message)
-  (:: go () (-> String (IO Unit)))
+  (:: go [] (-> String (IO Unit)))
   (= go putStrLn))
 -- TRANSPILES INTO:
 foo message = go message
@@ -257,7 +257,7 @@ If your function has 1) an explicit type signature and 2) multiple cases, `def` 
 **Examples:**
 
 ```
-(:: foo () Int)
+(:: foo [] Int)
 -- TRANSPILES INTO:
 foo :: () => Int
 ```
@@ -290,7 +290,7 @@ name clauseNarg1 clauseNarg2 ... clauseNargN = bodyN where optionalWhereBindings
 **Examples:**
 
 ```
-(def foo (() {(Maybe Int) -> Int})
+(def foo ([] {(Maybe Int) -> Int})
   ((Just x) x)
   (Nothing 0))
 -- TRANSPILES INTO:
@@ -328,18 +328,19 @@ class (constraint1, constraint2, ..., constraintN) => classHead where
 **Examples:**
 
 ```
-(class ((Eq a)) (Foo a)
-  (:: foo () {a -> {a -> Bool}})
-  (= foo () ==)
+(class [(Eq a)] (Foo a)
+  (:: foo [] {a -> {a -> Bool}})
+  (= foo ==)
 
-  (:: bar () {b -> b})
-  (= bar (x) x))
+  (:: bar [] {b -> b})
+  (= (bar x) x))
 -- TRANSPILES INTO:
 class (Eq a) => Foo a where
   foo :: a -> a -> Bool
   foo = (==)
 
-  bar :: a -> a
+  bar :: b -> b
+  bar x = x
 ```
 
 ## `instance` (Typeclass Instance)
@@ -347,7 +348,7 @@ class (Eq a) => Foo a where
 **Syntax:**
 
 ```
-(instance (constraint1 constraint2 ... constraintN) instanceHead
+(instance [constraint1 constraint2 ... constraintN] instanceHead
   instanceDef1
   instanceDef2
   ...
@@ -367,7 +368,7 @@ instance (constraint1, constraint2, ..., constraintN) => instanceHead where
 **Examples:**
 
 ```
-(instance ((Eq a)) (Foo a)
+(instance [(Eq a)] (Foo a)
   (= foo (_ _) True)
   (= bar (x) x))
 -- TRANSPILES INTO:
@@ -500,7 +501,7 @@ Unlike in Haskell, Axel requires every module to have an explicit module declara
 
 ## `import` (Unqualified Import)
 
-**Syntax:** `(import moduleName all)` OR `(import moduleName (importItem1 importItem2 ... importItemN))`, where each `importItem` is either an identifier or `(containerType subitem1 subitem2 ... subitemN)`
+**Syntax:** `(import moduleName all)` OR `(import moduleName [importItem1 importItem2 ... importItemN])`, where each `importItem` is either an identifier or `(containerType subitem1 subitem2 ... subitemN)`
 
 **Transpiled into:** `import moduleName` OR `import moduleName (importItem1, importItem2, ..., importItemN)`, where each `importItem` is either the identifier or `containerType(subitem1, subitem2, ..., subitemN)`
 
@@ -508,7 +509,7 @@ Unlike in Haskell, Axel requires every module to have an explicit module declara
 
 ```
 (import Foo all)
-(import Bar (foo bar (Bar baz quux)))
+(import Bar [foo bar (Bar baz quux)])
 -- TRANSPILED INTO:
 import Foo
 import Bar (foo, bar, Bar(baz, quux))
@@ -520,7 +521,7 @@ Axel doesn't currently support aliasing unqualified imports (e.g. `import Foo as
 
 ## `importq` (Qualified Imports)
 
-**Syntax:** `(importq moduleName alias all)` OR `(importq moduleName alias (importItem1 importItem2 ... importItemN))`, where each `importItem` is either an identifier or `(containerType subitem1 subitem2 ... subitemN)`
+**Syntax:** `(importq moduleName alias all)` OR `(importq moduleName alias [importItem1 importItem2 ... importItemN])`, where each `importItem` is either an identifier or `(containerType subitem1 subitem2 ... subitemN)`
 
 **Transpiled into:** `import qualified moduleName as alias` OR `import qualified moduleName as alias (importItem1, importItem2, ..., importItemN)`, where each `importItem` is either the identifier or `containerType(subitem1, subitem2, ..., subitemN)`
 
@@ -528,7 +529,7 @@ Axel doesn't currently support aliasing unqualified imports (e.g. `import Foo as
 
 ```
 (importq Foo Baz all)
-(importq Bar Quux (foo bar (Bar baz quux)))
+(importq Bar Quux [foo bar (Bar baz quux)])
 -- TRANSPILED INTO:
 import qualified Foo as Baz
 import qualified Bar as Quux (foo, bar, Bar(baz, quux))
@@ -576,14 +577,14 @@ case Just 1 of
 
 ## `\` (Lambda)
 
-**Syntax:** `(\ (arg1 arg2 ... argN) body)`
+**Syntax:** `(\ [arg1 arg2 ... argN] body)`
 
 **Haskell equivalent:** `\arg1 arg2 ... argN -> body`
 
 **Examples:**
 
 ```
-(\ (x y) {x + y})
+(\ [x y] {x + y})
 -- TRANSPILES INTO:
 \x y -> x + y
 ```
@@ -656,10 +657,10 @@ Because Haskell is lazy, `if` is actually implemented as a function (no macros r
 **Syntax:**
 
 ```
-(let ((pattern1 value1)
+(let [(pattern1 value1)
       (pattern2 value2)
       ...
-      (patternN valueN))
+      (patternN valueN)]
   body)
 ```
 
@@ -676,8 +677,8 @@ let pattern1 = value1
 **Examples:**
 
 ```
-(let (((Just x) (fromJust maybeResult))
-      (y {x + 1}))
+(let [((Just x) (fromJust maybeResult))
+      (y {x + 1})]
   (putStrLn (show y)))
 -- TRANSPILES INTO:
 let Just x = fromJust maybeResult
@@ -869,12 +870,12 @@ See the documentation for `` ` `` for more details.
 
 ## `importm` (Macro Import)
 
-**Syntax:** `(importm moduleIdentifier (macro1 macro2 ... macroN))`
+**Syntax:** `(importm moduleIdentifier [macro1 macro2 ... macroN])`
 
 **Examples:**
 
 ```hs
-(importm moduleIdentifier (macroFoo macroBar))
+(importm moduleIdentifier [macroFoo macroBar])
 -- TRANSPILES INTO:
 <moduleIdentifier.macroFoo and moduleIdentifier.macroBar are now in-scope>
 ```
@@ -887,12 +888,12 @@ Axel automatically imports all macros (and functions) from the Axel Prelude, so 
 
 ## `=macro` (Macro Definition)
 
-**Syntax:** `(=macro name ([arg1 arg2 ... argN]) body optionalWhereBindings)`
+**Syntax:** `(=macro name [arg1 arg2 ... argN] body optionalWhereBindings)`
 
 **Examples:**
 
 ```
-(=macro applyInfix ([x op y])
+(=macro applyInfix [x op y]
         (pure [`(~op ~x ~y)]))
 -- TRANSPILES INTO:
 <A macro such that e.g. `(applyInfix x + y)` is converted into `(+ x y)`>
@@ -928,7 +929,7 @@ For the `=macro` equivalent to `def`, see `defmacro`. Prefer `=macro` only for v
 (defmacro def
     ({name : {typeSig : cases}}
            (pure
-            (snoc (map (\ ((AST.SExpression _ {args : xs})) `(= (~name ~@args) ~@xs))
+            (snoc (map (\ [(AST.SExpression _ {args : xs})] `(= (~name ~@args) ~@xs))
                        cases)
                   `(:: ~name ~@typeSig)))))
 -- TRANSPILES INTO:
