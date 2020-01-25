@@ -386,25 +386,34 @@ instance (Eq a) => Foo a where
   constructor1
   constructor2
   ...
-  constructorN)
+  constructorN
+  optionalConstraintList)
 ```
+
+where `optionalConstraintList` either is not present or is of the form `[constraint1 constraint2 ... constraintN]`. If `optionalConstraintList` is not present, it will be inferred to be `[]`.
 
 **Haskell equivalent:**
 
 ```hs
-data dataType = constructor1 | constructor2 | ... | constructorN
+data dataType = constructor1 | constructor2 | ... | constructorN deriving (constraint1 constraint2 ... constraintN)`
 ```
 
 **Examples:**
 
 ```
+(data Foo Foo)
+
 (data (Maybe a)
   (Just a)
-  Nothing)
+  Nothing
+  [Eq Show])
 -- TRANSPILES INTO:
+data Foo = Foo
+
 data Maybe a
   = Just a
   | Nothing
+  deriving (Eq, Show)
 ```
 
 ## `recordType` (Record Type Constructor)
@@ -429,9 +438,15 @@ For `recordType`'s value-level equivalent, see `record`.
 
 ## `newtype` (Newtype Definition)
 
-**Syntax:** `(newtype name wrappedType)` OR `(newtype (name arg1 arg2 ... argN) wrappedType)`
+**Syntax:** 
 
-**Haskell equivalent:** `newtype name = name wrappedType` OR `newtype name arg1 arg2 ... argN = name wrappedType`
+```
+(newtype name wrappedType optionalConstraints)` OR `(newtype (name arg1 arg2 ... argN) wrappedType optionalConstraints)
+```
+
+where `optionalConstraintList` either is not present or is of the form `[constraint1 constraint2 ... constraintN]`. If `optionalConstraintList` is not present, it will be inferred to be `[]`.
+
+**Haskell equivalent:** `newtype name = name wrappedType deriving optionalConstraints` OR `newtype name arg1 arg2 ... argN = name wrappedType deriving optionalConstraints`
 
 **Examples:**
 
