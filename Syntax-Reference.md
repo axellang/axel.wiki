@@ -699,6 +699,24 @@ case Just 1 of
 
 `\case` is a macro from the Axel Prelude. (This is a great example of macros extending the syntactic flexibility of the language! In Haskell, a compiler extension was required to implement such functionality, whereas it becomes a very simple macro in Axel.)
 
+## `@` (At-pattern)
+
+**Syntax:** `(@ name pattern)`
+
+**Haskell equivalent:** `name@pattern`
+
+**Examples:**
+
+```
+(case foo
+  ((@ name pattern) name)
+  ({name @ pattern} name))
+-- TRANSPILES INTO:
+case foo of
+  name@pattern -> name
+  name@pattern -> name
+```
+
 ## `if` (If-expression) [Prelude Function]
 
 **Syntax:** `(if condition ifTrue ifFalse)`
