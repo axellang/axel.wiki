@@ -95,7 +95,7 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 **Syntax:** `{arg1 function arg2}`
 
-**Haskell equivalent:** `arg1 \`function\` arg2`, but `function` can be any valid Axel form (instead of just a symbol, as in Haskell).
+**Haskell equivalent:** ``arg1 `function` arg2``, but `function` can be any valid Axel form (instead of just a symbol, as in Haskell).
 
 **Examples:**
 ```
@@ -118,7 +118,7 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 **Syntax:** `{function arg2}`
 
-**Haskell equivalent:** `(\`function\` arg2)`, but `function` can be any valid Axel form (instead of just a symbol, as in Haskell).
+**Haskell equivalent:** ``(`function` arg2)``, but `function` can be any valid Axel form (instead of just a symbol, as in Haskell).
 
 **Examples:**
 ```
