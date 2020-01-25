@@ -452,10 +452,10 @@ where `optionalConstraintList` either is not present or is of the form `[constra
 
 ```
 (newtype EmailAddress String)
-(newtype (Id a) a)
+(newtype (Id a) a [(Eq a) (Show a)])
 -- TRANSPILES INTO:
 newtype EmailAddress = EmailAddress String
-newtype Id a = Id a
+newtype Id a = Id a deriving (Eq a, Show a)
 ```
 
 **Notes:**
