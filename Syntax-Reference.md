@@ -8,7 +8,7 @@ Because all Axel programs are written in this parenthesized prefix notation, we 
 
 # The Basics
 
-## `--` (Comments)
+## `--` (Single Line Comment)
 
 **Syntax:** `-- some comment`
 
@@ -24,7 +24,30 @@ Because all Axel programs are written in this parenthesized prefix notation, we 
 
 **Notes:**
 
-Axel's single-line comment syntax is the same as Haskell's (there is not yet any dedicated syntax for multi-line comments).
+Axel's single line comment syntax is the same as Haskell's.
+
+## `{-`/`-}` (Multiline Comment)
+
+**Syntax:** `{- some comment, can contain newlines -}`
+
+**Haskell equivalent:** Comments are not currently kept in the transpiled output, but we're working on it (https://github.com/axellang/axel/issues/25)!
+
+**Examples:**
+
+```
+{-
+Module description:
+1) Foo
+2) Bar
+-}
+(foo bar)
+-- TRANSPILES INTO
+(foo bar)
+```
+
+**Notes:**
+
+Axel's multiline comment syntax is the same as Haskell's.
 
 ## `raw` (Raw Haskell Injection)
 
