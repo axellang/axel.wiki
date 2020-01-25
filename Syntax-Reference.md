@@ -164,13 +164,21 @@ This is the same as in Haskell.
 
 ## `"..."` (String Literals)
 
-**Syntax:** `"some string \""`
+**Syntax:**
 
-**Haskell equivalent:** `"some string \""`
+```
+"some
+multiline
+  string \""
+```
+
+**Haskell equivalent:** `"some\nmultiline\n  string \""`
 
 **Notes:**
 
-This is the same as in Haskell.
+The syntax is identical for both single- and multiline strings.
+
+When a string spans multiple lines, anything after each newline will be considered part of the string. That is, even if a string starts somewhere in the middle of a line, any future lines will be treated as starting from the first column.
 
 ## `unit` (Unit Syntax)
 
