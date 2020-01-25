@@ -112,7 +112,30 @@ Note that infix operators are also applied in prefix form by default, so `(+ 1)`
 
 `{a op b}` is converted by the parser into `(applyInfix a op b)`.
 
-`applyInfix` is a macro from the Axel Prelude which transpiles its input into the form `(op a b)`.
+`applyInfix` is a macro from the Axel Prelude which, when given three arguments, transpiles its input into the form `(op a b)`.
+
+## `{...}` (Operator Section) [Prelude Macro]
+
+**Syntax:** `{function arg2}`
+
+**Haskell equivalent:** `(``function`` arg2)`, but `function` can be any valid Axel form (instead of just a symbol, as in Haskell).
+
+**Examples:**
+```
+{+ 1}
+{elem "abc"}
+({(\ [x y] (elem x y)) "abc"} 'a')
+-- TRANSPILES INTO:
+(+ 1)
+(`elem` "abc")
+((\x y -> elem x y) "abc") 'a'
+```
+
+**Notes:**
+
+`{op b}` is converted by the parser into `(applyInfix op b)`.
+
+`applyInfix` is a macro from the Axel Prelude which, when given two arguments, transpiles its input into the form `(flip op b)`.
 
 ## Identifiers
 
