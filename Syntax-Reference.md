@@ -302,6 +302,34 @@ foo message = go message
 
 If your function has 1) an explicit type signature and 2) multiple cases, `def` can be useful to reduce redundancy.
 
+## `|` (Function Definition Pattern)
+
+**Syntax:** `(| (condition1 body1) (condition2 body2) ... (conditionN bodyN))`
+
+**Haskell equivalent:**
+
+```
+| condition1 = body1
+| condition2 = body2
+| condition3 = body3
+```
+
+**Examples:**
+
+```
+(= (foo x)
+  (| ({x > 0} 2)
+     ({x < 0} zero)
+     (otherwise 1))
+  (= zero 0))
+-- TRANSPILES INTO:
+foo x
+  | x > 0 = 2
+  | x < 0 = zero
+  | otherwise = 1
+  where zero = 0
+```
+
 ## `::` (Type Signature)
 
 **Syntax:** `(:: functionName functionConstraints functionType)`
