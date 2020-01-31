@@ -302,7 +302,7 @@ foo message = go message
 
 If your function has 1) an explicit type signature and 2) multiple cases, `def` can be useful to reduce redundancy.
 
-## `|` (Function Definition Pattern)
+## `|` (Function Definition Guard/Multi-Way If) [Prelude Macro]
 
 **Syntax:** `(| (condition1 body1) (condition2 body2) ... (conditionN bodyN))`
 
@@ -329,6 +329,8 @@ foo x
   | otherwise = 1
   where zero = 0
 ```
+
+**Notes:** This is the Axel equivalent of Haskell's guards in function definitions, but it also works as a multi-way `if`-expression (in Haskell, this requires the `MultiWayIf` syntax extension; however, in Axel, it's just a macro like any other).
 
 ## `::` (Type Signature)
 
